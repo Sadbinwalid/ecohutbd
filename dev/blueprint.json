@@ -1,0 +1,12 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.2", "wp": "latest" },
+	"features": { "networking": true },
+	"steps": [
+		{ "step": "login", "username": "admin", "password": "password" },
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+		{ "step": "activateTheme", "themeFolderName": "ecohaat" },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('woocommerce_coming_soon','no'); update_option('woocommerce_onboarding_profile', array('skipped'=>true)); $r = ecohaat_import_demo(); error_log('ECOHAAT DEMO: '.wp_json_encode($r)); update_option('show_on_front','posts'); update_option('blogname','Eco হাট BD'); flush_rewrite_rules();" }
+	]
+}

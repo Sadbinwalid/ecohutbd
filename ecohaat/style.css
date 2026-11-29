@@ -1,0 +1,17 @@
+/*
+Theme Name: Eco হাট BD
+Author: Eco হাট BD
+Description: Conversion-focused WooCommerce theme for Eco হাট BD (date palm jaggery). The front page is a single-screen ordering experience: product info pop-ups, WooCommerce variation pricing, quantity offers (10% off, free delivery), flat delivery charge, cash-on-delivery order requests or WooCommerce checkout, bulk-order call/WhatsApp quotes, and full Bangla / English support. Everything is editable in WordPress.
+Version: 1.1.0
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 7.4
+WC requires at least: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ecohaat
+Domain Path: /languages
+Tags: e-commerce, woocommerce, translation-ready, custom-logo
+*/
+
+/* Styles live in assets/css/main.css (enqueued in inc/setup.php). */
