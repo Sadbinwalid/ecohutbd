@@ -48,18 +48,16 @@ async function record( { width, height, file, mobile } ) {
 	await page.waitForTimeout( 200 );
 	await frame( 600 );
 
-	// Choose a product → step folds.
-	let q = quote();
-	await page.click( '.eh-pitem:nth-child(2) .eh-product' );
-	await q; await page.waitForTimeout( 350 );
+	// Add products with their own steppers: Jhola 1 kg (৳120 delivery) → + Patali 1 kg (10% off)
+	// → + Patali 1 kg more (3 kg: free delivery).
 	if ( mobile ) { await scrollTo( '.eh-block', 70 ); }
-	await frame( 1400 );
-
-	// 2 kg → 10% off; 3 kg → free delivery.
-	q = quote(); await page.click( '.eh-chip:nth-child(2)' ); await q; await page.waitForTimeout( 250 );
-	await frame( 1800 );
-	q = quote(); await page.click( '.eh-chip:nth-child(3)' ); await q; await page.waitForTimeout( 250 );
-	await frame( 2000 );
+	let q;
+	for ( const [ n, hold ] of [ [ 2, 1400 ], [ 1, 1800 ], [ 1, 2000 ] ] ) {
+		q = quote();
+		await page.click( `.eh-pitem:nth-child(${ n }) [data-step="1"]` );
+		await q; await page.waitForTimeout( 300 );
+		await frame( hold );
+	}
 
 	// Details: confirm stays inactive until mobile + address are valid.
 	await scrollTo( '[data-eh="acc-details"]', mobile ? 70 : 120 );

@@ -4,7 +4,7 @@ Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
 WC requires at least: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: e-commerce, woocommerce, translation-ready, custom-logo
@@ -16,7 +16,7 @@ Conversion-focused WooCommerce theme for Eco হাট BD (date palm jaggery), i
 The front page is a single-screen ordering experience:
 
 * Hero copy, starting price, key points, image card with Facebook link, rating and social icons.
-* Order panel: product (with info pop-up) → size & quantity → your details → summary → confirm.
+* Order panel: choose products (a kg stepper on every product, any mix, info pop-up) → your details → summary → confirm.
 * Quantity offers by total weight (default: 2 kg = 10% off, 3 kg = 10% off + free delivery).
 * Flat delivery charge (default ৳120), bulk orders (more than 5 kg) routed to a call/WhatsApp quote.
 * "Confirm order" creates an on-hold, cash-on-delivery WooCommerce order. Alternatively it can
@@ -39,7 +39,8 @@ Products → Categories → edit the category → tick or untick "Show as a tab 
 
 = Where do the sizes and prices come from? =
 WooCommerce variable products (attribute "Pack size": 1 kg, 2 kg, 3 kg) with regular prices and
-weights. The quantity offers are applied on top, by total order weight.
+weights. The panel orders each product in its lightest in-stock pack (normally 1 kg). The quantity
+offers are applied on top, by the total weight of all products in the order.
 
 = How do I change the offers? =
 Customize → Eco হাট BD → Ordering & delivery → "Quantity offers", one line per tier:

@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimal header: logo + language switch + primary CTA.
+ * Utility bar (tagline) + header: logo, location, language switch, phone, WhatsApp, primary CTA.
  *
  * @package EcoHaat
  */
@@ -17,6 +17,13 @@ defined( 'ABSPATH' ) || exit;
 <?php wp_body_open(); ?>
 <a class="eh-skip" href="#main"><?php esc_html_e( 'Skip to content', 'ecohaat' ); ?></a>
 <?php $ecohaat_c = ecohaat_contact(); ?>
+<?php if ( ecohaat_opt( 'show_utility', true ) && ecohaat_text( 'tagline' ) ) : ?>
+	<div class="eh-utility">
+		<ul class="eh-container eh-utility__inner">
+			<li class="eh-utility__tagline"><?php ecohaat_the_icon( 'leaf' ); ?><span><?php echo esc_html( ecohaat_text( 'tagline' ) ); ?></span></li>
+		</ul>
+	</div>
+<?php endif; ?>
 <header class="eh-header">
 	<div class="eh-container eh-header__inner">
 		<div class="eh-brand">

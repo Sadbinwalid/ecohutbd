@@ -88,6 +88,8 @@ function ecohaat_order_panel_config() {
 		'whatsapp'     => $contact['whatsapp_url'],
 		'placeholder'  => ECOHAAT_URI . '/assets/img/story-placeholder.svg',
 		'infoIcon'     => ecohaat_icon( 'info' ),
+		'minusIcon'    => ecohaat_icon( 'minus' ),
+		'plusIcon'     => ecohaat_icon( 'plus' ),
 		'phoneHref'    => $contact['phone_href'],
 		'currency'     => array(
 			'symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
@@ -126,6 +128,7 @@ function ecohaat_order_panel_config() {
 			'offerBoth'       => __( '%s% off + free delivery', 'ecohaat' ),
 			/* translators: %s: discount percentage. */
 			'discountLine'    => __( '%s% discount', 'ecohaat' ),
+			/* translators: 1: discount percentage, 2: amount saved. */
 			/* translators: 1: extra weight, 2: discount percentage. */
 			'nudgePct'        => __( 'Add %1$s more and get %2$s% off', 'ecohaat' ),
 			/* translators: 1: extra weight. */
@@ -149,11 +152,16 @@ function ecohaat_order_panel_config() {
 			'phoneInvalid'    => __( 'Enter a valid 11-digit mobile number, e.g. 01712345678.', 'ecohaat' ),
 			'detailsRequired' => __( 'Please add your delivery address or order details.', 'ecohaat' ),
 			'fixErrors'       => __( 'Please fix the highlighted fields.', 'ecohaat' ),
-			/* translators: %s: bulk threshold in KG. */
-			'bulkReached'     => sprintf( __( 'This order is more than %s KG — we will send you a custom bulk quotation instead.', 'ecohaat' ), '%s' ),
 			'requestQuote'    => __( 'Request a quotation', 'ecohaat' ),
-			/* translators: 1: product, 2: size, 3: quantity. */
-			'quoteMessage'    => __( 'Hi! I would like a bulk quotation for %1$s (%2$s) × %3$s.', 'ecohaat' ),
+			/* translators: %s: list of products and weights. */
+			'quoteMessage'    => __( 'Hi! I would like a bulk quotation for: %s', 'ecohaat' ),
+			/* translators: %s: product name. */
+			'decrease'        => __( 'Remove 1 from %s', 'ecohaat' ),
+			/* translators: %s: product name. */
+			'increase'        => __( 'Add 1 more %s', 'ecohaat' ),
+			/* translators: %s: product name. */
+			'quantityOf'      => __( 'Quantity of %s', 'ecohaat' ),
+			'chooseFirst'     => __( 'Add at least one product to continue', 'ecohaat' ),
 			/* translators: %s: order number. */
 			'orderMessage'    => __( 'Hi! I just booked order #%s on your website. Please confirm.', 'ecohaat' ),
 			'kg'              => __( 'kg', 'ecohaat' ),

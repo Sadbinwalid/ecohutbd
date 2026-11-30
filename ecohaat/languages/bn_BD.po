@@ -8,6 +8,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ecohaat\n"
 
+#: inc/pricing.php:118
+#, php-format
+msgid "%1$s: only %2$s available in stock."
+msgstr "%1$s: স্টকে মাত্র %2$sটি আছে।"
+
 #: inc/catalog.php:35
 #, php-format
 msgid "%s g"
@@ -18,79 +23,97 @@ msgstr "%s গ্রাম"
 msgid "%s kg"
 msgstr "%s কেজি"
 
-#: inc/setup.php:128
+#: template-parts/hero/intro.php:66
+#, php-format
+msgid "%s reviews on Facebook"
+msgstr "ফেসবুকে %sটি রিভিউ"
+
+#: inc/setup.php:130
 #, php-format
 msgid "%s% discount"
 msgstr "%s% ছাড়"
 
-#: inc/setup.php:124
+#: inc/setup.php:126
 #, php-format
 msgid "%s% off"
 msgstr "%s% ছাড়"
 
-#: inc/setup.php:126
+#: inc/setup.php:128
 #, php-format
 msgid "%s% off + free delivery"
 msgstr "%s% ছাড় + ফ্রি ডেলিভারি"
 
-#: inc/ajax.php:354 inc/cart.php:111
+#: inc/ajax.php:366 inc/cart.php:111
 #, php-format
 msgid "%s%% quantity discount"
 msgstr "%s%% পরিমাণভিত্তিক ছাড়"
 
-#: template-parts/hero/order-panel.php:142
+#: template-parts/hero/order-panel.php:137
 msgid "(optional)"
 msgstr "(ঐচ্ছিক)"
 
-#: inc/setup.php:119
+#: template-parts/hero/intro.php:64
+msgid "1 review on Facebook"
+msgstr "ফেসবুকে ১টি রিভিউ"
+
+#: inc/setup.php:121
 #, php-format
 msgid "About %s"
 msgstr "%s সম্পর্কে"
 
-#: inc/setup.php:130
+#: inc/setup.php:133
 #, php-format
 msgid "Add %1$s more and get %2$s% off"
 msgstr "আর %1$s নিলেই %2$s% ছাড়"
 
-#: inc/setup.php:132
+#: inc/setup.php:135
 #, php-format
 msgid "Add %1$s more and get free delivery"
 msgstr "আর %1$s নিলেই ফ্রি ডেলিভারি"
 
-#: inc/setup.php:134
+#: inc/setup.php:137
 #, php-format
 msgid "Add %1$s more: %2$s% off + free delivery"
 msgstr "আর %1$s নিলেই %2$s% ছাড় + ফ্রি ডেলিভারি"
+
+#: inc/setup.php:161
+#, php-format
+msgid "Add 1 more %s"
+msgstr "আরও ১টি %s যোগ করুন"
 
 #: inc/product-meta.php:123
 msgid "Add add-on"
 msgstr "অ্যাড-অন যোগ করুন"
 
-#: template-parts/hero/order-panel.php:158
+#: inc/setup.php:164
+msgid "Add at least one product to continue"
+msgstr "এগোতে অন্তত একটি পণ্য যোগ করুন"
+
+#: template-parts/hero/order-panel.php:153
 msgid "Add suggestions or special instructions"
 msgstr "পরামর্শ বা বিশেষ নির্দেশনা যোগ করুন"
 
-#: template-parts/hero/order-panel.php:182
+#: template-parts/hero/order-panel.php:177
 msgid "Add to cart"
 msgstr "কার্টে যোগ করুন"
 
-#: template-parts/hero/order-panel.php:190
+#: template-parts/hero/order-panel.php:185
 msgid "Add your mobile number and address to confirm the order"
 msgstr "অর্ডার কনফার্ম করতে মোবাইল নম্বর ও ঠিকানা দিন"
 
-#: inc/ajax.php:333 inc/cart.php:135 inc/cart.php:150
+#: inc/ajax.php:344 inc/cart.php:135 inc/cart.php:150
 msgid "Add-ons"
 msgstr "অ্যাড-অন"
 
-#: inc/setup.php:143
+#: inc/setup.php:146
 msgid "Added to your cart."
 msgstr "কার্টে যোগ হয়েছে।"
 
-#: inc/setup.php:141
+#: inc/setup.php:144
 msgid "Adding…"
 msgstr "যোগ হচ্ছে…"
 
-#: template-parts/hero/order-panel.php:48
+#: template-parts/hero/order-panel.php:47
 msgid "Admin: activate WooCommerce, then tick “Show as a tab in the hero ordering panel” on product categories (or import the sample products)."
 msgstr "অ্যাডমিন: WooCommerce চালু করুন, তারপর প্রোডাক্ট ক্যাটাগরিতে “হিরো অর্ডার প্যানেলে ট্যাব হিসেবে দেখান” টিক দিন (অথবা নমুনা প্রোডাক্ট ইমপোর্ট করুন)।"
 
@@ -98,63 +121,63 @@ msgstr "অ্যাডমিন: WooCommerce চালু করুন, তা�
 msgid "Bangla name"
 msgstr "বাংলা নাম"
 
-#: template-parts/hero/order-panel.php:186
+#: template-parts/hero/order-panel.php:181
 msgid "Book & checkout"
 msgstr "বুক করে চেকআউট"
 
-#: inc/settings.php:287
+#: inc/settings.php:291
 msgid "Book Order workflow"
 msgstr "বুক অর্ডার প্রক্রিয়া"
 
-#: inc/ajax.php:402
+#: inc/ajax.php:414
 msgid "Booked from the homepage ordering panel — confirm with the customer by phone."
 msgstr "হোমপেজের অর্ডার প্যানেল থেকে বুক করা হয়েছে — ফোনে গ্রাহকের সাথে নিশ্চিত করুন।"
 
-#: inc/settings.php:48
+#: inc/settings.php:50
 msgid "Booking success message"
 msgstr "বুকিং সফল হওয়ার বার্তা"
 
-#: inc/setup.php:142
+#: inc/setup.php:145
 msgid "Booking…"
 msgstr "বুক হচ্ছে…"
 
-#: inc/settings.php:33
+#: inc/settings.php:36
 msgid "Bulk order text"
 msgstr "বাল্ক অর্ডারের লেখা"
 
-#: inc/settings.php:32
+#: inc/settings.php:35
 msgid "Bulk order title"
 msgstr "বাল্ক অর্ডারের শিরোনাম"
 
-#: template-parts/hero/intro.php:83
+#: template-parts/hero/intro.php:104
 msgid "Bulk orders"
 msgstr "বাল্ক অর্ডার"
 
-#: inc/settings.php:288
+#: inc/settings.php:292
 msgid "Bulk-order threshold (KG). Orders heavier than this are routed to a quotation. 0 disables."
 msgstr "বাল্ক অর্ডারের সীমা (কেজি)। এর বেশি ওজনের অর্ডার কোটেশনে যাবে। ০ দিলে বন্ধ।"
 
-#: inc/settings.php:241
+#: inc/settings.php:244
 msgid "Business contact"
 msgstr "ব্যবসার যোগাযোগ"
 
-#: inc/settings.php:44
+#: inc/settings.php:47
 msgid "Business location"
 msgstr "ব্যবসার ঠিকানা"
 
-#: inc/pricing.php:171 inc/setup.php:115
+#: inc/pricing.php:251 inc/setup.php:117
 msgid "Calculated at checkout"
 msgstr "চেকআউটে হিসাব হবে"
 
-#: header.php:38
+#: header.php:45
 msgid "Call"
 msgstr "কল করুন"
 
-#: template-parts/hero/intro.php:100
+#: template-parts/hero/intro.php:121 template-parts/hero/order-panel.php:121
 msgid "Call us"
 msgstr "কল করুন"
 
-#: inc/ajax.php:391 inc/settings.php:31
+#: inc/ajax.php:403 inc/settings.php:34
 msgid "Cash on delivery"
 msgstr "ক্যাশ অন ডেলিভারি"
 
@@ -162,105 +185,105 @@ msgstr "ক্যাশ অন ডেলিভারি"
 msgid "Charged"
 msgstr "চার্জ"
 
-#: inc/setup.php:145
+#: inc/setup.php:148
 msgid "Checkout"
 msgstr "চেকআউট"
 
-#: inc/settings.php:29
+#: inc/settings.php:32
 msgid "Chemical-free"
 msgstr "কেমিক্যাল মুক্ত"
 
-#: template-parts/hero/order-panel.php:71 template-parts/hero/order-panel.php:76
-msgid "Choose product"
-msgstr "পণ্য বেছে নিন"
+#: template-parts/hero/order-panel.php:70
+msgid "Choose products"
+msgstr "পণ্য ও পরিমাণ বেছে নিন"
 
-#: template-parts/hero/order-panel.php:207
+#: template-parts/hero/order-panel.php:202
 msgid "Close"
 msgstr "বন্ধ করুন"
 
-#: inc/settings.php:38
+#: inc/settings.php:41
 msgid "Competitive Pricing"
 msgstr "সাশ্রয়ী দাম"
 
-#: template-parts/hero/order-panel.php:200
+#: template-parts/hero/order-panel.php:195
 msgid "Confirm on WhatsApp"
 msgstr "WhatsApp-এ নিশ্চিত করুন"
 
-#: template-parts/hero/order-panel.php:186 template-parts/hero/order-panel.php:231
+#: template-parts/hero/order-panel.php:181 template-parts/hero/order-panel.php:226
 msgid "Confirm order"
 msgstr "অর্ডার কনফার্ম করুন"
 
-#: inc/settings.php:33
+#: inc/facebook.php:210
+msgid "Connected. Reviews refresh automatically."
+msgstr "সংযুক্ত। রিভিউ স্বয়ংক্রিয়ভাবে হালনাগাদ হয়।"
+
+#: inc/settings.php:36
 msgid "Contact us for a custom quotation."
 msgstr "কাস্টম কোটেশনের জন্য যোগাযোগ করুন।"
 
-#: template-parts/hero/intro.php:90
+#: template-parts/hero/intro.php:111
 msgid "Copied"
 msgstr "কপি হয়েছে"
 
-#: template-parts/hero/intro.php:91
+#: template-parts/hero/intro.php:112
 msgid "Copy"
 msgstr "কপি"
 
-#: template-parts/hero/intro.php:90
+#: template-parts/hero/intro.php:111
 msgid "Copy number"
 msgstr "নম্বর কপি করুন"
 
-#: inc/settings.php:42
+#: inc/settings.php:45
 msgid "Custom Bulk Orders"
 msgstr "কাস্টম বাল্ক অর্ডার"
 
-#: template-parts/hero/order-panel.php:86
-msgid "Decrease quantity"
-msgstr "পরিমাণ কমান"
-
-#: inc/settings.php:293
+#: inc/settings.php:297
 msgid "Default language (when no multilingual plugin is active)"
 msgstr "ডিফল্ট ভাষা (মাল্টিলিঙ্গুয়াল প্লাগইন না থাকলে)"
 
-#: inc/ajax.php:364 inc/cart.php:122
+#: inc/ajax.php:376 inc/cart.php:122
 msgid "Delivery"
 msgstr "ডেলিভারি চার্জ"
 
-#: template-parts/hero/order-panel.php:103
+#: template-parts/hero/order-panel.php:88
 msgid "Delivery area"
 msgstr "ডেলিভারি এলাকা"
 
-#: inc/setup.php:114
+#: inc/setup.php:116
 msgid "Delivery charge"
 msgstr "ডেলিভারি চার্জ"
 
-#: inc/setup.php:121 template-parts/hero/order-panel.php:96
+#: inc/setup.php:123 template-parts/hero/order-panel.php:81
 #, php-format
 msgid "Delivery charge %s"
 msgstr "ডেলিভারি চার্জ %s"
 
-#: inc/settings.php:292
+#: inc/settings.php:296
 msgid "Delivery charge — one line per zone: Label EN | Label BN | Charge. With a single line no area picker is shown."
 msgstr "ডেলিভারি চার্জ — প্রতি জোনে এক লাইন: ইংরেজি নাম | বাংলা নাম | চার্জ। এক লাইন থাকলে এলাকা বাছাই দেখানো হয় না।"
 
-#: inc/setup.php:122
+#: inc/setup.php:124
 msgid "Delivery charge: free"
 msgstr "ডেলিভারি চার্জ ফ্রি"
 
-#: inc/settings.php:291
+#: inc/settings.php:295
 msgid "Delivery charges"
 msgstr "ডেলিভারি চার্জ"
 
-#: inc/ajax.php:364 inc/cart.php:121
+#: inc/ajax.php:376 inc/cart.php:121
 #, php-format
 msgid "Delivery — %s"
 msgstr "ডেলিভারি — %s"
 
-#: inc/settings.php:39
+#: inc/settings.php:42
 msgid "Direct-from-producer rates"
 msgstr "উৎপাদকের কাছ থেকে সরাসরি দাম"
 
-#: inc/settings.php:233
+#: inc/settings.php:235
 msgid "Eco হাট BD"
 msgstr "Eco হাট BD"
 
-#: inc/setup.php:214
+#: inc/setup.php:222
 msgid "Eco হাট BD needs WooCommerce for the ordering panel. Please install and activate WooCommerce."
 msgstr "অর্ডার প্যানেলের জন্য Eco হাট BD-তে WooCommerce প্রয়োজন। অনুগ্রহ করে WooCommerce ইনস্টল ও চালু করুন।"
 
@@ -268,11 +291,11 @@ msgstr "অর্ডার প্যানেলের জন্য Eco হা�
 msgid "Eco হাট BD: import sample categories, products and add-ons to preview the ordering panel?"
 msgstr "Eco হাট BD: অর্ডার প্যানেল দেখতে নমুনা ক্যাটাগরি, প্রোডাক্ট ও অ্যাড-অন ইমপোর্ট করবেন?"
 
-#: inc/settings.php:286
+#: inc/settings.php:290
 msgid "Email address"
 msgstr "ইমেইল ঠিকানা"
 
-#: inc/ajax.php:85 inc/setup.php:149
+#: inc/ajax.php:85 inc/setup.php:152
 msgid "Enter a valid 11-digit mobile number, e.g. 01712345678."
 msgstr "সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন, যেমন ০১৭১২৩৪৫৬৭৮।"
 
@@ -280,36 +303,52 @@ msgstr "সঠিক ১১ সংখ্যার মোবাইল নম্�
 msgid "Enter a valid email address."
 msgstr "সঠিক ইমেইল ঠিকানা দিন।"
 
-#: inc/settings.php:24
+#: inc/settings.php:27
 msgid "Eyebrow"
 msgstr "উপরের ছোট লেখা"
 
-#: inc/settings.php:279
+#: inc/facebook.php:223
+msgid "Facebook Page ID or username (blank = taken from the Facebook page URL)"
+msgstr "ফেসবুক পেজ আইডি বা ইউজারনেম (ফাঁকা রাখলে ফেসবুক পেজের লিংক থেকে নেওয়া হবে)"
+
+#: inc/settings.php:283
 msgid "Facebook page URL"
 msgstr "ফেসবুক পেজের লিংক"
 
-#: inc/settings.php:301
+#: inc/facebook.php:55
+msgid "Facebook returned an unreadable response."
+msgstr "ফেসবুক থেকে পড়া যায় না এমন উত্তর এসেছে।"
+
+#: inc/facebook.php:216
+msgid "Facebook reviews"
+msgstr "ফেসবুক রিভিউ"
+
+#: inc/settings.php:305
 msgid "Flat zones defined below"
 msgstr "নিচে নির্ধারিত নির্দিষ্ট জোন"
 
-#: template-parts/hero/intro.php:74
+#: template-parts/hero/intro.php:94
 msgid "Follow us"
 msgstr "আমাদের ফলো করুন"
 
-#: inc/setup.php:111
+#: inc/setup.php:113
 msgid "Free"
 msgstr "ফ্রি"
 
-#: inc/ajax.php:364 inc/setup.php:117
+#: inc/ajax.php:376 inc/setup.php:119
 msgid "Free delivery"
 msgstr "ফ্রি ডেলিভারি"
 
-#: template-parts/hero/order-panel.php:40
+#: template-parts/hero/order-panel.php:38
 #, php-format
 msgid "Free delivery from %s"
 msgstr "%s থেকে ফ্রি ডেলিভারি"
 
-#: template-parts/hero/order-panel.php:153
+#: inc/settings.php:25
+msgid "Freshness you can trust, Quality you'll love."
+msgstr "ভরসার সতেজতা, ভালোবাসার মান।"
+
+#: template-parts/hero/order-panel.php:148
 msgid "Full delivery address"
 msgstr "পুরো ঠিকানা"
 
@@ -317,19 +356,23 @@ msgstr "পুরো ঠিকানা"
 msgid "Ghee pot"
 msgstr "ঘিয়ের পাত্র"
 
-#: inc/settings.php:23
+#: inc/facebook.php:226
+msgid "Hand-picked reviews, used when Facebook is not connected — one per line: Name | Review"
+msgstr "বাছাই করা রিভিউ, ফেসবুক সংযুক্ত না থাকলে দেখানো হয় — প্রতি লাইনে একটি: নাম | রিভিউ"
+
+#: inc/settings.php:26
 msgid "Header button label"
 msgstr "হেডার বাটনের লেখা"
 
-#: inc/settings.php:25
+#: inc/settings.php:28
 msgid "Headline (3–4 words)"
 msgstr "শিরোনাম (৩–৪ শব্দ)"
 
-#: inc/settings.php:239
+#: inc/settings.php:242
 msgid "Hero content"
 msgstr "হিরো কনটেন্ট"
 
-#: inc/settings.php:339
+#: inc/settings.php:343
 msgid "Hero image (making process, natural light works best)"
 msgstr "হিরো ছবি (তৈরির প্রক্রিয়া, প্রাকৃতিক আলোয় তোলা ছবি ভালো)"
 
@@ -337,45 +380,37 @@ msgstr "হিরো ছবি (তৈরির প্রক্রিয়া, 
 msgid "Hero ordering panel"
 msgstr "হিরো অর্ডার প্যানেল"
 
-#: inc/setup.php:158
+#: inc/setup.php:166
 #, php-format
 msgid "Hi! I just booked order #%s on your website. Please confirm."
 msgstr "আসসালামু আলাইকুম! আমি আপনাদের ওয়েবসাইটে #%s নম্বর অর্ডার করেছি। অনুগ্রহ করে নিশ্চিত করুন।"
 
-#: inc/setup.php:156
+#: inc/setup.php:157
 #, php-format
-msgid "Hi! I would like a bulk quotation for %1$s (%2$s) × %3$s."
-msgstr "আসসালামু আলাইকুম! %1$s (%2$s) × %3$s-এর জন্য বাল্ক কোটেশন চাই।"
+msgid "Hi! I would like a bulk quotation for: %s"
+msgstr "আসসালামু আলাইকুম! এগুলোর জন্য বাল্ক কোটেশন চাই: %s"
 
 #: inc/icons.php:34
 msgid "Honey jar"
 msgstr "মধুর জার"
 
-#: template-parts/hero/order-panel.php:154
+#: template-parts/hero/order-panel.php:149
 msgid "House, road, area, thana, district"
 msgstr "বাসা, রোড, এলাকা, থানা, জেলা"
 
-#: inc/settings.php:45
+#: inc/settings.php:48
 msgid "Image card caption"
 msgstr "ছবির ক্যাপশন"
-
-#: inc/settings.php:46
-msgid "Image card link text"
-msgstr "ছবির লিংকের লেখা"
 
 #: inc/demo.php:198
 msgid "Import sample products"
 msgstr "নমুনা প্রোডাক্ট ইমপোর্ট করুন"
 
-#: template-parts/hero/order-panel.php:88
-msgid "Increase quantity"
-msgstr "পরিমাণ বাড়ান"
-
 #: inc/product-meta.php:100
 msgid "Info pop-up details (Bangla) — English uses the main product description"
 msgstr "ইনফো পপ-আপের বিবরণ (বাংলা) — ইংরেজিতে মূল প্রোডাক্ট বিবরণ দেখানো হয়"
 
-#: inc/settings.php:281
+#: inc/settings.php:285
 msgid "Instagram profile URL"
 msgstr "ইনস্টাগ্রাম প্রোফাইলের লিংক"
 
@@ -383,19 +418,19 @@ msgstr "ইনস্টাগ্রাম প্রোফাইলের লি�
 msgid "Jaggery block"
 msgstr "গুড়ের পাটালি"
 
-#: inc/settings.php:44
+#: inc/settings.php:47
 msgid "Jhenaidah, Bangladesh"
 msgstr "ঝিনাইদহ, বাংলাদেশ"
 
-#: inc/settings.php:28
+#: inc/settings.php:31
 msgid "Key point 1"
 msgstr "মূল বৈশিষ্ট্য ১"
 
-#: inc/settings.php:29
+#: inc/settings.php:32
 msgid "Key point 2"
 msgstr "মূল বৈশিষ্ট্য ২"
 
-#: inc/settings.php:30
+#: inc/settings.php:33
 msgid "Key point 3"
 msgstr "মূল বৈশিষ্ট্য ৩"
 
@@ -407,53 +442,71 @@ msgstr "নাম"
 msgid "Label (Bangla)"
 msgstr "নাম (বাংলা)"
 
-#: header.php:31
+#: header.php:38
 msgid "Language"
 msgstr "ভাষা"
+
+#: inc/facebook.php:210
+#, php-format
+msgid "Last check failed: %s"
+msgstr "শেষ যাচাই ব্যর্থ: %s"
 
 #: inc/icons.php:59
 msgid "Leaf"
 msgstr "পাতা"
 
-#: inc/settings.php:30
+#: inc/settings.php:33
 msgid "Leak-proof pack"
 msgstr "লিক-প্রুফ প্যাক"
 
-#: inc/settings.php:250
+#: inc/settings.php:253
 msgid "Leave a field blank to use the built-in translated text. Bangla fields are shown to visitors browsing in Bangla."
 msgstr "বিল্ট-ইন অনূদিত লেখা ব্যবহার করতে ঘর ফাঁকা রাখুন। বাংলা ঘরগুলো বাংলায় ব্রাউজ করা ভিজিটরদের দেখানো হয়।"
 
-#: inc/settings.php:45
+#: inc/settings.php:48
 msgid "Made fresh every morning in Jhenaidah"
 msgstr "ঝিনাইদহে প্রতিদিন ভোরে তৈরি"
 
-#: inc/settings.php:26
+#: inc/settings.php:29
 msgid "Made from fresh morning sap, slow-boiled the traditional way. No sugar, no colour, no chemicals — just the real winter taste for your pitha and payesh."
 msgstr "ভোরের টাটকা রস, ধীর আঁচে জ্বাল দেওয়া। চিনি, রং বা কেমিক্যাল — কিছুই নেই। এই শীতে পিঠা-পায়েস হোক খাঁটি গুড়ের স্বাদে।"
 
-#: template-parts/hero/order-panel.php:147
+#: template-parts/hero/order-panel.php:142
 msgid "Mobile number"
 msgstr "মোবাইল নম্বর"
 
-#: inc/settings.php:41
+#: inc/settings.php:44
 msgid "Nationwide, cash on delivery"
 msgstr "সারা দেশে, ক্যাশ অন ডেলিভারি"
 
-#: inc/settings.php:24
+#: inc/settings.php:27
 msgid "New season · Limited stock"
 msgstr "নতুন মৌসুমের গুড় · স্টক সীমিত"
 
-#: inc/settings.php:28
+#: inc/settings.php:31
 msgid "No added sugar"
 msgstr "চিনি মেশানো নেই"
 
-#: template-parts/hero/order-panel.php:177
+#: template-parts/hero/order-panel.php:172
 msgid "No advance payment"
 msgstr "অগ্রিম টাকা লাগবে না"
+
+#: inc/facebook.php:211
+msgid "Not connected yet. The manual rating and reviews below are shown instead."
+msgstr "এখনো সংযুক্ত নয়। এর বদলে নিচের রেটিং ও রিভিউ দেখানো হচ্ছে।"
+
+#: inc/facebook.php:72
+msgid "Not connected: add the Page ID and a Page access token."
+msgstr "সংযুক্ত নয়: পেজ আইডি ও পেজ অ্যাক্সেস টোকেন দিন।"
 
 #: index.php:26
 msgid "Nothing found."
 msgstr "কিছু পাওয়া যায়নি।"
+
+#: template-parts/hero/order-panel.php:113
+#, php-format
+msgid "Nothing is wrong — orders over %s kg are confirmed by phone. Call us for a quotation."
+msgstr "কোনো সমস্যা নেই — %s কেজির বেশি অর্ডার আমরা ফোনে নিশ্চিত করি। কোটেশনের জন্য কল করুন।"
 
 #: inc/icons.php:44
 msgid "Oil bottle"
@@ -463,67 +516,67 @@ msgstr "তেলের বোতল"
 msgid "Once per order"
 msgstr "প্রতি অর্ডারে একবার"
 
-#: inc/pricing.php:83
-#, php-format
-msgid "Only %s available in stock."
-msgstr "স্টকে মাত্র %sটি আছে।"
-
 #: inc/product-meta.php:105
 msgid "Optional add-ons"
 msgstr "ঐচ্ছিক অ্যাড-অন"
 
-#: template-parts/hero/order-panel.php:161
+#: template-parts/hero/order-panel.php:156
 msgid "Optional — e.g. call before delivery"
 msgstr "ঐচ্ছিক — যেমন: ডেলিভারির আগে কল করবেন"
 
-#: inc/setup.php:140
+#: inc/setup.php:143
 #, php-format
 msgid "Order #%1$s · Total %2$s"
 msgstr "অর্ডার #%1$s · মোট %2$s"
 
-#: template-parts/hero/order-panel.php:196
+#: template-parts/hero/order-panel.php:191
 msgid "Order booked!"
 msgstr "অর্ডার বুক হয়েছে!"
 
-#: inc/settings.php:23
+#: inc/settings.php:26
 msgid "Order now"
 msgstr "অর্ডার করুন"
 
-#: inc/settings.php:35
+#: inc/settings.php:38
 msgid "Order panel note"
 msgstr "অর্ডার প্যানেলের নোট"
 
-#: inc/settings.php:34
+#: inc/settings.php:37
 msgid "Order panel title"
 msgstr "অর্ডার প্যানেলের শিরোনাম"
 
-#: inc/settings.php:297
+#: inc/settings.php:301
 msgid "Order request — create an on-hold order, team confirms by phone (recommended)"
 msgstr "অর্ডার অনুরোধ — অন-হোল্ড অর্ডার তৈরি হবে, টিম ফোনে নিশ্চিত করবে (প্রস্তাবিত)"
 
-#: inc/settings.php:34
+#: inc/settings.php:37
 msgid "Order your jaggery"
 msgstr "আপনার গুড় অর্ডার করুন"
 
-#: inc/settings.php:242
+#: inc/settings.php:245
 msgid "Ordering & delivery"
 msgstr "অর্ডার ও ডেলিভারি"
 
-#: inc/settings.php:74
+#: inc/settings.php:76
 #, php-format
 msgid "Ordering more than %s KG?"
 msgstr "%s কেজির বেশি লাগবে?"
 
-#: inc/ajax.php:165
+#: template-parts/hero/order-panel.php:111
+#, php-format
+msgid "Ordering more than %s kg? Get a quotation."
+msgstr "%s কেজির বেশি নিচ্ছেন? কোটেশন নিন।"
+
+#: inc/ajax.php:174
 #, php-format
 msgid "Orders of more than %s KG are handled as bulk orders. Please contact us for a custom quotation."
 msgstr "%s কেজির বেশি অর্ডার বাল্ক হিসেবে নেওয়া হয়। কাস্টম কোটেশনের জন্য যোগাযোগ করুন।"
 
-#: inc/settings.php:48
+#: inc/settings.php:50
 msgid "Our team will call you within 24 hours to confirm the order and delivery time."
 msgstr "অর্ডার ও ডেলিভারির সময় নিশ্চিত করতে আমাদের টিম ২৪ ঘণ্টার মধ্যে আপনাকে কল করবে।"
 
-#: inc/setup.php:110
+#: inc/setup.php:112
 msgid "Out of stock"
 msgstr "স্টকে নেই"
 
@@ -535,7 +588,11 @@ msgstr "প্যাকের নাম (বাংলা)"
 msgid "Pack label for simple products (e.g. 1 kg tin)"
 msgstr "সিম্পল প্রোডাক্টের প্যাকের নাম (যেমন ১ কেজি কৌটা)"
 
-#: inc/settings.php:35
+#: inc/facebook.php:224
+msgid "Page access token (kept private, never shown on the site)"
+msgstr "পেজ অ্যাক্সেস টোকেন (গোপন থাকে, সাইটে কখনো দেখানো হয় না)"
+
+#: inc/settings.php:38
 msgid "Pay only when your order is delivered"
 msgstr "পণ্য হাতে পেয়ে টাকা পরিশোধ করুন"
 
@@ -543,15 +600,19 @@ msgstr "পণ্য হাতে পেয়ে টাকা পরিশো�
 msgid "Per item"
 msgstr "প্রতি পিস"
 
-#: inc/settings.php:284
+#: inc/settings.php:288
 msgid "Phone number"
 msgstr "ফোন নম্বর"
 
-#: template-parts/hero/order-panel.php:201
+#: template-parts/hero/order-panel.php:196
 msgid "Place another order"
 msgstr "আরেকটি অর্ডার করুন"
 
-#: inc/ajax.php:97 inc/setup.php:150
+#: inc/pricing.php:181
+msgid "Please add at least one product."
+msgstr "অন্তত একটি পণ্য যোগ করুন।"
+
+#: inc/ajax.php:97 inc/setup.php:153
 msgid "Please add your delivery address or order details."
 msgstr "ডেলিভারি ঠিকানা বা অর্ডারের বিবরণ লিখুন।"
 
@@ -559,51 +620,51 @@ msgstr "ডেলিভারি ঠিকানা বা অর্ডারে
 msgid "Please choose a size."
 msgstr "অনুগ্রহ করে সাইজ বেছে নিন।"
 
-#: template-parts/hero/order-panel.php:224
+#: template-parts/hero/order-panel.php:219
 msgid "Please enable JavaScript to order online, or call us to order by phone."
 msgstr "অনলাইনে অর্ডার করতে JavaScript চালু করুন, অথবা ফোনে অর্ডার করতে কল করুন।"
 
-#: inc/setup.php:147
+#: inc/setup.php:150
 msgid "Please enter your full name."
 msgstr "অনুগ্রহ করে আপনার পুরো নাম লিখুন।"
 
-#: inc/ajax.php:94 inc/setup.php:148
+#: inc/ajax.php:94 inc/setup.php:151
 msgid "Please enter your mobile number."
 msgstr "আপনার মোবাইল নম্বর দিন।"
 
-#: inc/ajax.php:102 inc/setup.php:151
+#: inc/ajax.php:102 inc/setup.php:154
 msgid "Please fix the highlighted fields."
 msgstr "চিহ্নিত ঘরগুলো ঠিক করুন।"
 
-#: inc/settings.php:37
+#: inc/settings.php:40
 msgid "Point 1 text"
 msgstr "পয়েন্ট ১ বিবরণ"
 
-#: inc/settings.php:36
+#: inc/settings.php:39
 msgid "Point 1 title"
 msgstr "পয়েন্ট ১ শিরোনাম"
 
-#: inc/settings.php:39
+#: inc/settings.php:42
 msgid "Point 2 text"
 msgstr "পয়েন্ট ২ বিবরণ"
 
-#: inc/settings.php:38
+#: inc/settings.php:41
 msgid "Point 2 title"
 msgstr "পয়েন্ট ২ শিরোনাম"
 
-#: inc/settings.php:41
+#: inc/settings.php:44
 msgid "Point 3 text"
 msgstr "পয়েন্ট ৩ বিবরণ"
 
-#: inc/settings.php:40
+#: inc/settings.php:43
 msgid "Point 3 title"
 msgstr "পয়েন্ট ৩ শিরোনাম"
 
-#: inc/settings.php:43
+#: inc/settings.php:46
 msgid "Point 4 text"
 msgstr "পয়েন্ট ৪ বিবরণ"
 
-#: inc/settings.php:42
+#: inc/settings.php:45
 msgid "Point 4 title"
 msgstr "পয়েন্ট ৪ শিরোনাম"
 
@@ -611,11 +672,11 @@ msgstr "পয়েন্ট ৪ শিরোনাম"
 msgid "Price (0 = free)"
 msgstr "মূল্য (০ = ফ্রি)"
 
-#: inc/settings.php:27
+#: inc/settings.php:30
 msgid "Price label"
 msgstr "দামের লেবেল"
 
-#: template-parts/hero/order-panel.php:54
+#: template-parts/hero/order-panel.php:53
 msgid "Product categories"
 msgstr "পণ্যের ক্যাটাগরি"
 
@@ -623,40 +684,45 @@ msgstr "পণ্যের ক্যাটাগরি"
 msgid "Product name (Bangla)"
 msgstr "পণ্যের নাম (বাংলা)"
 
-#: template-parts/hero/order-panel.php:46
+#: template-parts/hero/order-panel.php:45
 msgid "Products will appear here soon. Meanwhile, call or WhatsApp us to order."
 msgstr "শিগগিরই এখানে পণ্য দেখা যাবে। এর মধ্যে অর্ডার করতে কল বা WhatsApp করুন।"
 
-#: inc/settings.php:25
+#: inc/settings.php:28
 msgid "Pure Date Palm Jaggery"
 msgstr "শীতের খাঁটি খেজুরের গুড়"
 
-#: inc/settings.php:36
+#: inc/settings.php:39
 msgid "Quality Assured"
 msgstr "মান নিশ্চিত"
 
-#: template-parts/hero/order-panel.php:84
-msgid "Quantity"
-msgstr "পরিমাণ"
+#: inc/setup.php:163
+#, php-format
+msgid "Quantity of %s"
+msgstr "%s-এর পরিমাণ"
 
-#: inc/settings.php:289
+#: inc/settings.php:293
 #, php-format
 msgid "Quantity offers — one per line: minimum KG | discount % | free delivery (yes/no)"
 msgstr "পরিমাণভিত্তিক অফার — প্রতি লাইনে একটি: সর্বনিম্ন কেজি | ছাড় % | ফ্রি ডেলিভারি (yes/no)"
 
-#: inc/settings.php:47
+#: inc/settings.php:49
 msgid "Rating label"
 msgstr "রেটিং লেবেল"
 
-#: inc/settings.php:283
-msgid "Rating shown in the hero (e.g. 4.9, blank hides it)"
-msgstr "হিরোতে দেখানো রেটিং (যেমন ৪.৯, ফাঁকা রাখলে লুকানো থাকবে)"
+#: inc/settings.php:287
+msgid "Rating shown when Facebook is not connected (e.g. 4.9, blank hides it)"
+msgstr "ফেসবুক সংযুক্ত না থাকলে দেখানো রেটিং (যেমন ৪.৯, ফাঁকা রাখলে লুকানো থাকবে)"
 
-#: inc/setup.php:116
+#: inc/facebook.php:225
+msgid "Refresh reviews every (hours)"
+msgstr "রিভিউ হালনাগাদের বিরতি (ঘণ্টা)"
+
+#: inc/setup.php:118
 msgid "Regular price"
 msgstr "নিয়মিত দাম"
 
-#: inc/settings.php:40
+#: inc/settings.php:43
 msgid "Reliable Delivery"
 msgstr "নির্ভরযোগ্য ডেলিভারি"
 
@@ -664,17 +730,18 @@ msgstr "নির্ভরযোগ্য ডেলিভারি"
 msgid "Remove"
 msgstr "মুছুন"
 
-#: inc/setup.php:154 template-parts/hero/order-panel.php:128
+#: inc/setup.php:159
+#, php-format
+msgid "Remove 1 from %s"
+msgstr "%s থেকে ১টি কমান"
+
+#: inc/setup.php:155
 msgid "Request a quotation"
 msgstr "কোটেশন চান"
 
 #: inc/icons.php:49
 msgid "Rice & grains"
 msgstr "চাল ও শস্য"
-
-#: inc/settings.php:46
-msgid "See how we make it"
-msgstr "দেখুন কীভাবে তৈরি হয়"
 
 #: inc/icons.php:64
 msgid "Shopping bag"
@@ -688,31 +755,35 @@ msgstr "সংক্ষিপ্ত বিবরণ (বাংলা)"
 msgid "Show as a tab in the hero ordering panel"
 msgstr "হিরো অর্ডার প্যানেলে ট্যাব হিসেবে দেখান"
 
-#: inc/settings.php:290
+#: inc/settings.php:282
+msgid "Show the utility bar above the header"
+msgstr "হেডারের ওপরে ইউটিলিটি বার দেখান"
+
+#: inc/settings.php:294
 msgid "Show the “Add to cart” button in the order panel"
 msgstr "অর্ডার প্যানেলে “কার্টে যোগ করুন” বাটন দেখান"
 
-#: inc/settings.php:342
-msgid "Shown as a small card in the left column, linked to your Facebook page."
-msgstr "বাম পাশে ছোট কার্ড হিসেবে দেখানো হয়, ফেসবুক পেজে লিংক করা।"
+#: inc/settings.php:346
+msgid "Shown as a card in the left column, with the caption, rating, reviews and social links on top of it."
+msgstr "বাঁ পাশে কার্ড হিসেবে দেখানো হয়, ওপরে ক্যাপশন, রেটিং, রিভিউ ও সোশ্যাল লিংকসহ।"
 
 #: inc/term-meta.php:47
 msgid "Shown to visitors browsing in Bangla. Not needed when Polylang/WPML translates categories."
 msgstr "বাংলায় ব্রাউজ করা ভিজিটরদের দেখানো হয়। Polylang/WPML ক্যাটাগরি অনুবাদ করলে প্রয়োজন নেই।"
 
-#: template-parts/hero/order-panel.php:81
-msgid "Size & quantity"
-msgstr "সাইজ ও পরিমাণ"
+#: inc/facebook.php:218
+msgid "Shows your Facebook Page rating and recommendations on the hero image. To connect: in Meta for Developers create an app, then use the Graph API Explorer to get a Page access token for your Page with the pages_read_user_content and pages_read_engagement permissions (exchange it for a long-lived token). Paste the Page ID and token here."
+msgstr "হিরো ছবিতে আপনার ফেসবুক পেজের রেটিং ও রিকমেন্ডেশন দেখায়। সংযোগ করতে: Meta for Developers-এ একটি অ্যাপ তৈরি করুন, তারপর Graph API Explorer দিয়ে pages_read_user_content ও pages_read_engagement অনুমতিসহ আপনার পেজের অ্যাক্সেস টোকেন নিন (দীর্ঘমেয়াদি টোকেনে বদলে নিন)। এখানে পেজ আইডি ও টোকেন দিন।"
 
 #: header.php:18
 msgid "Skip to content"
 msgstr "মূল কনটেন্টে যান"
 
-#: inc/settings.php:37
+#: inc/settings.php:40
 msgid "Small batches, checked before packing"
 msgstr "ছোট ব্যাচ, প্যাকিংয়ের আগে যাচাই করা"
 
-#: inc/ajax.php:241 inc/setup.php:146
+#: inc/ajax.php:250 inc/setup.php:149
 msgid "Something went wrong. Please try again or call us."
 msgstr "কোনো সমস্যা হয়েছে। আবার চেষ্টা করুন বা আমাদের কল করুন।"
 
@@ -720,7 +791,7 @@ msgstr "কোনো সমস্যা হয়েছে। আবার চ�
 msgid "Sorry, this size is out of stock."
 msgstr "দুঃখিত, এই সাইজটি স্টকে নেই।"
 
-#: inc/ajax.php:384
+#: inc/ajax.php:396
 msgid "Special instructions:"
 msgstr "বিশেষ নির্দেশনা:"
 
@@ -732,15 +803,15 @@ msgstr "মসলা"
 msgid "Standard"
 msgstr "স্ট্যান্ডার্ড"
 
-#: inc/settings.php:27
+#: inc/settings.php:30
 msgid "Starts at"
 msgstr "শুরু মাত্র"
 
-#: template-parts/hero/order-panel.php:160
+#: template-parts/hero/order-panel.php:155
 msgid "Suggestions or special instructions (optional)"
 msgstr "পরামর্শ বা বিশেষ নির্দেশনা (ঐচ্ছিক)"
 
-#: inc/settings.php:26
+#: inc/settings.php:29
 msgid "Supporting description"
 msgstr "সহায়ক বিবরণ"
 
@@ -752,11 +823,15 @@ msgstr "ট্যাব আইকন"
 msgid "Tabs follow the category order (drag & drop on the categories list)."
 msgstr "ট্যাবগুলো ক্যাটাগরির ক্রম অনুসরণ করে (ক্যাটাগরি তালিকায় ড্র্যাগ করে সাজান)।"
 
-#: inc/settings.php:31
+#: inc/settings.php:34
 msgid "Tag next to the price"
 msgstr "দামের পাশের ট্যাগ"
 
-#: inc/settings.php:43
+#: inc/settings.php:25
+msgid "Tagline"
+msgstr "ট্যাগলাইন"
+
+#: inc/settings.php:46
 msgid "Tailored quotes for shops & offices"
 msgstr "দোকান ও অফিসের জন্য বিশেষ কোটেশন"
 
@@ -764,14 +839,9 @@ msgstr "দোকান ও অফিসের জন্য বিশেষ ক�
 msgid "The panel uses the product short description, WooCommerce prices, variations and weights (for the bulk-order threshold). Bangla fields are optional when Polylang/WPML translates products."
 msgstr "প্যানেলটি প্রোডাক্টের সংক্ষিপ্ত বিবরণ, WooCommerce দাম, ভ্যারিয়েশন ও ওজন (বাল্ক সীমার জন্য) ব্যবহার করে। Polylang/WPML প্রোডাক্ট অনুবাদ করলে বাংলা ঘরগুলো ঐচ্ছিক।"
 
-#: inc/ajax.php:139 inc/ajax.php:151
+#: inc/ajax.php:136 inc/ajax.php:158
 msgid "This item could not be added to the cart."
 msgstr "পণ্যটি কার্টে যোগ করা যায়নি।"
-
-#: inc/setup.php:153
-#, php-format
-msgid "This order is more than %s KG — we will send you a custom bulk quotation instead."
-msgstr "এই অর্ডার %s কেজির বেশি — আমরা আপনাকে কাস্টম বাল্ক কোটেশন পাঠাব।"
 
 #: inc/pricing.php:34
 msgid "This product cannot be ordered here."
@@ -785,32 +855,36 @@ msgstr "এই পণ্যটি এখন কেনা যাচ্ছে ন�
 msgid "This product is no longer available."
 msgstr "এই পণ্যটি আর পাওয়া যাচ্ছে না।"
 
-#: inc/ajax.php:272
+#: inc/ajax.php:281
 msgid "Too many orders from this connection. Please call us to complete your order."
 msgstr "এই সংযোগ থেকে অনেকগুলো অর্ডার এসেছে। অর্ডার সম্পন্ন করতে আমাদের কল করুন।"
 
-#: template-parts/hero/order-panel.php:175 template-parts/hero/order-panel.php:230
+#: template-parts/hero/order-panel.php:170 template-parts/hero/order-panel.php:225
 msgid "Total"
 msgstr "মোট"
 
-#: inc/setup.php:136
+#: inc/setup.php:139
 #, php-format
 msgid "Total %s"
 msgstr "মোট %s"
 
-#: inc/settings.php:240
+#: inc/settings.php:243
 msgid "Trust strip"
 msgstr "ট্রাস্ট স্ট্রিপ"
 
-#: inc/setup.php:144
+#: inc/settings.php:241
+msgid "Utility bar"
+msgstr "ইউটিলিটি বার"
+
+#: inc/setup.php:147
 msgid "View cart"
 msgstr "কার্ট দেখুন"
 
-#: inc/ajax.php:407
+#: inc/ajax.php:419
 msgid "We could not place the order. Please call us and we will take it by phone."
 msgstr "অর্ডারটি নেওয়া যায়নি। অনুগ্রহ করে কল করুন, আমরা ফোনে অর্ডার নেব।"
 
-#: inc/settings.php:285
+#: inc/settings.php:289
 msgid "WhatsApp number (international format, digits only)"
 msgstr "WhatsApp নম্বর (আন্তর্জাতিক ফরম্যাট, শুধু সংখ্যা)"
 
@@ -818,15 +892,15 @@ msgstr "WhatsApp নম্বর (আন্তর্জাতিক ফরম্
 msgid "Why shop with us"
 msgstr "কেন আমাদের কাছ থেকে কিনবেন"
 
-#: inc/settings.php:298
+#: inc/settings.php:302
 msgid "WooCommerce checkout — add to cart and go to checkout"
 msgstr "WooCommerce চেকআউট — কার্টে যোগ করে চেকআউটে যান"
 
-#: inc/settings.php:302
+#: inc/settings.php:306
 msgid "WooCommerce shipping zones (calculated at checkout)"
 msgstr "WooCommerce শিপিং জোন (চেকআউটে হিসাব)"
 
-#: inc/settings.php:282
+#: inc/settings.php:286
 msgid "X (Twitter) profile URL (optional)"
 msgstr "X (টুইটার) প্রোফাইলের লিংক (ঐচ্ছিক)"
 
@@ -834,20 +908,20 @@ msgstr "X (টুইটার) প্রোফাইলের লিংক (ঐ�
 msgid "You are not allowed to do this."
 msgstr "আপনার এটি করার অনুমতি নেই।"
 
-#: inc/setup.php:138
+#: inc/setup.php:141
 #, php-format
 msgid "You save %s on this order"
 msgstr "এই অর্ডারে আপনার সাশ্রয় %s"
 
-#: inc/settings.php:280
+#: inc/settings.php:284
 msgid "YouTube channel URL"
 msgstr "ইউটিউব চ্যানেলের লিংক"
 
-#: template-parts/hero/order-panel.php:135
+#: template-parts/hero/order-panel.php:130
 msgid "Your details"
 msgstr "আপনার তথ্য"
 
-#: template-parts/hero/order-panel.php:142
+#: template-parts/hero/order-panel.php:137
 msgid "Your name"
 msgstr "আপনার নাম"
 
@@ -855,30 +929,26 @@ msgstr "আপনার নাম"
 msgid "Your session expired. Please refresh the page and try again."
 msgstr "সেশনের মেয়াদ শেষ। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।"
 
-#: inc/settings.php:47
+#: inc/settings.php:49
 msgid "customer rating"
 msgstr "গ্রাহক রেটিং"
 
-#: template-parts/hero/order-panel.php:143
+#: template-parts/hero/order-panel.php:138
 msgid "e.g. Rahim Uddin"
 msgstr "যেমন: রহিম উদ্দিন"
 
-#: inc/setup.php:159
+#: inc/setup.php:167
 msgid "kg"
 msgstr "কেজি"
 
-#: template-parts/hero/order-panel.php:122
-msgid "optional"
-msgstr "ঐচ্ছিক"
-
-#: inc/setup.php:160
+#: inc/setup.php:168
 msgid "pcs"
 msgstr "পিস"
 
-#: inc/setup.php:112
+#: inc/setup.php:114
 msgid "per item"
 msgstr "প্রতি পিস"
 
-#: inc/setup.php:113
+#: inc/setup.php:115
 msgid "per order"
 msgstr "প্রতি অর্ডার"
