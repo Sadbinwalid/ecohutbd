@@ -26,13 +26,15 @@ async function setMods(mods) {
 // Playground logs the browser in as admin on the first front-end visit.
 await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 
-// 1. Add to cart with 3 kg → cart gets the 10% discount fee and no delivery fee.
+// 1. Add to cart: Patali 2 kg + Jhola 1 kg → two cart lines, 10% discount fee, no delivery fee.
 await setMods({ ecohaat_show_add_to_cart: true });
 await page.goto(BASE + '/?lang=en', { waitUntil: 'networkidle' });
 ok(await page.isVisible('[data-eh="add-to-cart"]'), 'Add to cart button appears when enabled');
-const quote = page.waitForResponse((r) => r.url().includes('ecohaat_quote'));
-await page.click('.eh-chip:nth-child(3)');
-await quote;
+for (const n of [1, 1, 2]) {
+	const quote = page.waitForResponse((r) => r.url().includes('ecohaat_quote'));
+	await page.click(`.eh-pitem:nth-child(${n}) [data-step="1"]`);
+	await quote;
+}
 const added = page.waitForResponse((r) => r.url().includes('ecohaat_add_to_cart'));
 await page.click('[data-eh="add-to-cart"]');
 const addRes = await (await added).json();
@@ -43,14 +45,16 @@ await page.waitForTimeout(1500);
 const cart = (await page.textContent('body')).replace(/\s+/g, ' ');
 ok(/10% quantity discount/.test(cart), 'cart shows 10% quantity discount');
 ok(!/Delivery ৳ ?120/.test(cart), 'no ৳120 delivery fee at 3 kg');
-ok(cart.includes('1,863'), 'cart total 2,070 − 207 = 1,863');
+ok(/Patali Jaggery/.test(cart) && /Liquid Jaggery/.test(cart), 'cart has both products');
+ok(cart.includes('1,773'), 'cart total 1,970 − 197 = 1,773');
 await page.screenshot({ path: 'shots/cart.png', fullPage: true });
 
 // 2. "WooCommerce checkout" booking mode → redirect to checkout with the phone prefilled.
 await setMods({ ecohaat_booking_mode: 'checkout', ecohaat_show_add_to_cart: false });
 await page.goto(BASE + '/?lang=en', { waitUntil: 'networkidle' });
 ok((await page.textContent('[data-eh="book"]')).includes('checkout'), 'button reads Book & checkout');
-await page.click('[data-eh="acc-details"] .eh-acc__head');
+await page.click('.eh-pitem:nth-child(3) [data-step="1"]');
+await page.waitForTimeout(400);
 await page.fill('#eh-name', 'Test Buyer');
 await page.fill('#eh-phone', '01712345678');
 await page.fill('#eh-details', 'House 1, Road 1, Jhenaidah');

@@ -1,8 +1,8 @@
 # Eco হাট BD — WooCommerce theme
 
 A WordPress + WooCommerce theme for **Eco হাট BD** (date palm jaggery from Jhenaidah). The front
-page is a single-screen, Bangla-first ordering experience. Customers pick a product, a size and a
-quantity, enter a mobile number and address, and confirm a cash-on-delivery order.
+page is a single-screen, Bangla-first ordering experience. Customers add any mix of products with a
+− / + kg stepper on each one, enter a mobile number and address, and confirm a cash-on-delivery order.
 
 ![Desktop walkthrough](docs/walkthrough-desktop.gif)
 
@@ -29,30 +29,43 @@ quantity, enter a mobile number and address, and confirm a cash-on-delivery orde
 
 | Area | Behaviour |
 |---|---|
-| Header | Logo, location (Jhenaidah), EN/বাং switch, call button, WhatsApp icon, "Order now". |
-| Left column | Headline and copy; "starts at" price with a cash-on-delivery tag; 3 key points; image card linking to Facebook; ★ rating; social icons; bulk-order box with a copyable phone number and a "Call us" button. |
-| 1. Product | Opens by default and folds after a choice. Each product has an ⓘ button that opens an info-only pop-up (image, short text, details). The pop-up becomes a bottom sheet on mobile. |
-| 2. Size & quantity | Always visible. 1 / 2 / 3 kg cards with a yellow "10% off" tag overlapping the card, the price, and "free delivery" on 3 kg. The delivery pill switches between "৳120" and "free". |
-| 3. Your details | Opens after the first size/quantity change and can be collapsed. Mobile number and address are required; name and special instructions are optional. |
-| Summary | Line items, a yellow discount line, delivery (struck through when free), and an "add 1 kg more for …" nudge. |
-| Confirm | Stays inactive until a valid BD mobile number and an address are entered. Creates an on-hold WooCommerce order and shows "our team will call you within 24 hours". |
-| Bulk | More than 5 kg → ordering is blocked and the customer is sent to WhatsApp or a call for a quote. |
+| Utility bar | Thin dark-green bar above the header with the editable tagline ("Freshness you can trust, Quality you'll love."), centred. |
+| Header | Logo, location (Jhenaidah), EN/বাং switch, phone number, WhatsApp icon, "Order now". |
+| Left column | Headline and copy; "starts at" price with a cash-on-delivery tag; 3 key points; image card with, on top of the image, the ★ rating (from Facebook when connected) linking to the Facebook reviews, rotating review quotes, the caption title and Facebook / YouTube / Instagram icons; bulk-order box with a copyable phone number and a "Call us" button. |
+| Order panel header | Title, "pay on delivery" note and the "Free delivery from 3 kg" pill. |
+| 1. Choose products | Every product row has its price per pack (e.g. ৳690 / 1 kg) and its own − / + stepper, so any mix can be ordered (e.g. 2 kg Patali + 1 kg Jhola). Large, easy-to-read rows (name and "৳690 / 1 kg" at 16 px+, big − / + buttons). Rows with a quantity turn green; a dark chip beside the delivery pill shows the total weight and the products amount (after discount), e.g. "Total 3 kg · ৳1,773". At 5 kg a highlighted notice appears below it: "Ordering more than 5 kg? Get a quotation." with a "Call us" button (phone; WhatsApp if no phone is set). Above 5 kg the same yellow banner reassures the customer instead — "Nothing is wrong — orders over 5 kg are confirmed by phone. Call us for a quotation." — and online booking pauses. With several category tabs, quantities are kept across tabs and each tab shows a count badge. Each product has an ⓘ button that opens an info-only pop-up (image, short text, details); it becomes a bottom sheet on mobile. The delivery pill switches between "৳120" and "free". |
+| 2. Your details | Opens after the first quantity change and can be collapsed. Mobile number and address are required; name and special instructions are optional. |
+| Summary | One line per product, a yellow discount line, delivery (struck through when free), and an "add 1 kg more for …" nudge. |
+| Confirm | Stays inactive until at least one product is added and a valid BD mobile number and an address are entered. Creates one on-hold WooCommerce order with a line per product and shows "our team will call you within 24 hours". |
+| Bulk | More than 5 kg in total → ordering is blocked and the customer is sent to WhatsApp (message lists the products) or a call for a quote. |
 | Mobile | Ordering comes first, then the image and bulk box. A sticky total + confirm bar appears. |
 
 ## Managing content (no code changes)
 
 | What | Where |
 |---|---|
-| Products, sizes, prices, stock, images | WooCommerce products. Variable products with the "Pack size" attribute; **weights must be set** (they drive offers and the bulk rule). Featured image and description feed the info pop-up. |
+| Products, sizes, prices, stock, images | WooCommerce products. Variable products with the "Pack size" attribute; **weights must be set** (they drive offers and the bulk rule). The panel orders each product in its lightest in-stock pack (normally 1 kg), so the stepper counts kg. Featured image and description feed the info pop-up. |
 | Bangla product texts | Product edit screen → **Hero ordering panel** box: Bangla name, short description, pop-up details, optional add-ons. |
 | Which categories show | Products → Categories → *Show as a tab in the hero ordering panel*. One category shows in the panel header; two or more become tabs. |
 | Hero copy (EN + BN), price tag, key points, image, rating | Customize → Eco হাট BD → **Hero content** |
 | Trust strip | Customize → Eco হাট BD → **Trust strip** |
+| Utility bar tagline (EN + BN), show/hide | Customize → Eco হাট BD → **Utility bar** |
+| Facebook rating & reviews, fallback rating, hand-picked reviews | Customize → Eco হাট BD → **Facebook reviews** (see below) |
 | Phone, WhatsApp, email, location, social links | Customize → Eco হাট BD → **Business contact** |
 | Offers, delivery charge, bulk limit, booking mode, Add-to-cart button, default language | Customize → Eco হাট BD → **Ordering & delivery** |
 
 **Quantity offers** are one line per tier, as `min KG | discount % | free delivery`. The default is
-`2 | 10 | no` and `3 | 10 | yes`. They apply to the **total order weight**, so 1 kg × 3 earns the 3 kg offer.
+`2 | 10 | no` and `3 | 10 | yes`. They apply to the **total order weight across all products**, so 1 kg Patali + 1 kg Jhola + 1 kg Chocolate earns
+the 3 kg offer. The discount is taken off the whole goods subtotal and delivery is charged once.
+
+**Facebook reviews:** the image card shows your Facebook Page rating and its latest positive written
+recommendations, read through the Graph API and cached (6 hours by default). To connect, a Page admin
+creates an app in Meta for Developers, gets a Page access token with `pages_read_user_content` and
+`pages_read_engagement` in the Graph API Explorer, exchanges it for a long-lived token, and pastes it into
+Customize → Eco হাট BD → Facebook reviews (the Page ID is taken from the Facebook page URL if left blank).
+The section shows whether the last check worked. Until then — or if Facebook is unreachable — the manual
+rating and any hand-picked reviews (`Name | Review`, one per line) are shown; nothing is made up.
+Filters: `ecohaat_reviews`, `ecohaat_facebook_api_version`.
 
 **Booking mode:**
 - *Order request* (default) creates a WooCommerce order directly: status On hold, payment Cash on
@@ -74,11 +87,12 @@ ecohaat/                         The WordPress theme (this folder is what gets z
 │   ├── i18n.php                 Language detection (?lang=, cookie, Polylang/WPML), digit helpers
 │   ├── icons.php                Inline SVG icon library
 │   ├── settings.php             Customizer settings + helpers (texts, contact, socials, offers, zones)
+│   ├── facebook.php             Facebook Page rating + reviews (Graph API, cached) with manual fallback
 │   ├── setup.php                Theme supports, CSS/JS enqueue, JS config + UI strings, logo
 │   ├── term-meta.php            Category "show in panel"/icon/Bangla name; Bangla names for sizes
 │   ├── product-meta.php         Product box: Bangla fields, pop-up details, add-ons
 │   ├── catalog.php              Builds the panel catalog from WooCommerce data
-│   ├── pricing.php              Server-side quote: price, offers, delivery, bulk, next-offer nudge
+│   ├── pricing.php              Server-side quote for one or more products: offers, delivery, bulk, nudge
 │   ├── cart.php                 Cart fees (offers, delivery, add-ons), checkout prefill, order meta
 │   ├── ajax.php                 ?wc-ajax= endpoints: quote, add to cart, book order (+ validation)
 │   └── demo.php                 Sample-content importer
@@ -96,8 +110,8 @@ tools/
 
 dev/                             Local WordPress for development and tests (not part of the theme)
 ├── blueprint.json               WordPress Playground setup: WooCommerce + theme + sample data
-├── e2e.mjs                      Front-end end-to-end tests (54 checks)
-├── e2e-backend.mjs              Add-to-cart / checkout-mode tests (8 checks)
+├── e2e.mjs                      Front-end end-to-end tests (81 checks)
+├── e2e-backend.mjs              Add-to-cart / checkout-mode tests (9 checks)
 ├── shoot.mjs                    Screenshots at several viewport sizes
 ├── walkthrough.mjs              Records the GIFs in docs/ and the theme screenshot
 └── zip-test/blueprint.json      Installs dist/ecohaat.zip into a clean WordPress
@@ -114,8 +128,10 @@ order-panel.js ──POST ?wc-ajax=ecohaat_quote──────▶ ajax.php �
                ──POST ?wc-ajax=ecohaat_add_to_cart▶ ajax.php → WC cart → cart.php fees (offer, delivery)
 ```
 
-The browser shows an instant estimate and then the server quote; prices sent from the browser are
-ignored. Extension hooks: `ecohaat_quote`, `ecohaat_panel_catalog`, `ecohaat_price_tiers`,
+Each request carries the order as `items[n][product_id|variation_id|quantity|addons][]` plus `zone`
+(the older single-item `product_id` / `variation_id` / `quantity` fields are still accepted). The quote
+returns one entry per product in `lines` with order-level totals. The browser shows an instant estimate
+and then the server quote; prices sent from the browser are ignored. Extension hooks: `ecohaat_quote`, `ecohaat_panel_catalog`, `ecohaat_price_tiers`,
 `ecohaat_delivery_zones`, `ecohaat_social_links`, `ecohaat_order_request_status`,
 `ecohaat_order_request_created`, `ecohaat_phone_pattern`, `ecohaat_bulk_threshold`,
 `ecohaat_text_fields`, `ecohaat_icons`, `ecohaat_fonts_url`.
@@ -138,7 +154,9 @@ The build fails if a translation is missing.
 
 ## Before going live
 
-- Replace the placeholder phone (`+880 1700-000000`), WhatsApp, email and social links.
+- Replace the placeholder phone (`+880 1700-000000`), WhatsApp, email, YouTube and Instagram links
+  (Facebook defaults to facebook.com/ecohaatbd51).
+- Connect Facebook reviews (Customize → Eco হাট BD → Facebook reviews), or set the fallback rating.
 - Upload a real making-process photo (Customize → Hero content → Hero image).
 - Replace the sample products and prices with the real catalogue, and set the variation weights.
 - Fonts load from Google Fonts. Filter `ecohaat_fonts_url` to self-host them.

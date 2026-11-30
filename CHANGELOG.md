@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.3.0 — 2026-11-30
+
+- Utility bar above the header with the editable, centred tagline (EN + BN, default "Freshness you can
+  trust, Quality you'll love."); can be switched off in the Customizer. The header keeps the phone number
+  and WhatsApp next to "Order now".
+- Order panel: bigger, easier-to-read product cards and steppers (for older customers); at 5 kg a
+  highlighted "Ordering more than 5 kg? Get a quotation." notice with a "Call us" button, which
+  above 5 kg explains that larger orders are confirmed by phone (replaces the old bulk alert);
+  "Your details" title matches "Choose products"; larger total chip.
+- Left column: larger "Starts at" price.
+- Facebook reviews: the Page rating, review count and latest positive recommendations are read from the
+  Graph API (Page access token in Customize → Eco হাট BD → Facebook reviews), cached, with a status line in
+  the Customizer. Falls back to the manual rating and hand-picked reviews when not connected.
+- Image card: rating pill, rotating review quotes, caption title and Facebook / YouTube / Instagram icons now
+  sit on the image; the "See how we make it" button and the separate rating/social row are removed.
+- Facebook links default to facebook.com/ecohaatbd51.
+- Order panel: category label above the title removed; "Choose products" title is larger; the price line
+  under added products is gone — a "Total 3 kg · ৳1,773" chip now sits beside the delivery pill.
+
+## 1.2.0 — 2026-11-30
+
+- Order several products at once: "Choose product" and "Size & quantity" are merged into one step,
+  "Choose products", where every product has its own − / + kg stepper (e.g. 2 kg Patali + 1 kg Jhola).
+  Rows with a quantity are highlighted with their line total; the step header shows the total weight;
+  category tabs keep their quantities and show a count badge. "Your details" is now step 2.
+- Each product is ordered in its lightest in-stock pack (normally 1 kg); the 2 kg / 3 kg size cards are gone.
+- Offers, free delivery and the 5 kg bulk limit use the total weight of all products; the discount applies
+  to the whole goods subtotal and delivery is charged once.
+- Server: the quote, order request and add-to-cart take `items[n][…]` and return/create one line per product.
+  The old single-item fields still work. The `ecohaat_quote` filter's third argument is now an array of products.
+- Confirm stays inactive (with a hint) until at least one product is added; the bulk WhatsApp message lists every product.
+- Tests updated for the new panel (61 front-end, 9 back-end checks).
+
 ## 1.1.0 — 2026-11-30
 
 - Product rows: subtext removed; ⓘ button opens an info-only pop-up (image, short text, details, close; bottom sheet on mobile).

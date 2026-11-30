@@ -8,6 +8,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ecohaat\n"
 
+#: inc/pricing.php:118
+#, php-format
+msgid "%1$s: only %2$s available in stock."
+msgstr ""
+
 #: inc/catalog.php:35
 #, php-format
 msgid "%s g"
@@ -18,79 +23,97 @@ msgstr ""
 msgid "%s kg"
 msgstr ""
 
-#: inc/setup.php:128
+#: template-parts/hero/intro.php:66
 #, php-format
-msgid "%s% discount"
-msgstr ""
-
-#: inc/setup.php:124
-#, php-format
-msgid "%s% off"
-msgstr ""
-
-#: inc/setup.php:126
-#, php-format
-msgid "%s% off + free delivery"
-msgstr ""
-
-#: inc/ajax.php:354 inc/cart.php:111
-#, php-format
-msgid "%s%% quantity discount"
-msgstr ""
-
-#: template-parts/hero/order-panel.php:142
-msgid "(optional)"
-msgstr ""
-
-#: inc/setup.php:119
-#, php-format
-msgid "About %s"
+msgid "%s reviews on Facebook"
 msgstr ""
 
 #: inc/setup.php:130
 #, php-format
+msgid "%s% discount"
+msgstr ""
+
+#: inc/setup.php:126
+#, php-format
+msgid "%s% off"
+msgstr ""
+
+#: inc/setup.php:128
+#, php-format
+msgid "%s% off + free delivery"
+msgstr ""
+
+#: inc/ajax.php:366 inc/cart.php:111
+#, php-format
+msgid "%s%% quantity discount"
+msgstr ""
+
+#: template-parts/hero/order-panel.php:137
+msgid "(optional)"
+msgstr ""
+
+#: template-parts/hero/intro.php:64
+msgid "1 review on Facebook"
+msgstr ""
+
+#: inc/setup.php:121
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#: inc/setup.php:133
+#, php-format
 msgid "Add %1$s more and get %2$s% off"
 msgstr ""
 
-#: inc/setup.php:132
+#: inc/setup.php:135
 #, php-format
 msgid "Add %1$s more and get free delivery"
 msgstr ""
 
-#: inc/setup.php:134
+#: inc/setup.php:137
 #, php-format
 msgid "Add %1$s more: %2$s% off + free delivery"
+msgstr ""
+
+#: inc/setup.php:161
+#, php-format
+msgid "Add 1 more %s"
 msgstr ""
 
 #: inc/product-meta.php:123
 msgid "Add add-on"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:158
+#: inc/setup.php:164
+msgid "Add at least one product to continue"
+msgstr ""
+
+#: template-parts/hero/order-panel.php:153
 msgid "Add suggestions or special instructions"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:182
+#: template-parts/hero/order-panel.php:177
 msgid "Add to cart"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:190
+#: template-parts/hero/order-panel.php:185
 msgid "Add your mobile number and address to confirm the order"
 msgstr ""
 
-#: inc/ajax.php:333 inc/cart.php:135 inc/cart.php:150
+#: inc/ajax.php:344 inc/cart.php:135 inc/cart.php:150
 msgid "Add-ons"
 msgstr ""
 
-#: inc/setup.php:143
+#: inc/setup.php:146
 msgid "Added to your cart."
 msgstr ""
 
-#: inc/setup.php:141
+#: inc/setup.php:144
 msgid "Adding…"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:48
+#: template-parts/hero/order-panel.php:47
 msgid "Admin: activate WooCommerce, then tick “Show as a tab in the hero ordering panel” on product categories (or import the sample products)."
 msgstr ""
 
@@ -98,63 +121,63 @@ msgstr ""
 msgid "Bangla name"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:186
+#: template-parts/hero/order-panel.php:181
 msgid "Book & checkout"
 msgstr ""
 
-#: inc/settings.php:287
+#: inc/settings.php:291
 msgid "Book Order workflow"
 msgstr ""
 
-#: inc/ajax.php:402
+#: inc/ajax.php:414
 msgid "Booked from the homepage ordering panel — confirm with the customer by phone."
 msgstr ""
 
-#: inc/settings.php:48
+#: inc/settings.php:50
 msgid "Booking success message"
 msgstr ""
 
-#: inc/setup.php:142
+#: inc/setup.php:145
 msgid "Booking…"
 msgstr ""
 
-#: inc/settings.php:33
+#: inc/settings.php:36
 msgid "Bulk order text"
 msgstr ""
 
-#: inc/settings.php:32
+#: inc/settings.php:35
 msgid "Bulk order title"
 msgstr ""
 
-#: template-parts/hero/intro.php:83
+#: template-parts/hero/intro.php:104
 msgid "Bulk orders"
 msgstr ""
 
-#: inc/settings.php:288
+#: inc/settings.php:292
 msgid "Bulk-order threshold (KG). Orders heavier than this are routed to a quotation. 0 disables."
 msgstr ""
 
-#: inc/settings.php:241
+#: inc/settings.php:244
 msgid "Business contact"
 msgstr ""
 
-#: inc/settings.php:44
+#: inc/settings.php:47
 msgid "Business location"
 msgstr ""
 
-#: inc/pricing.php:171 inc/setup.php:115
+#: inc/pricing.php:251 inc/setup.php:117
 msgid "Calculated at checkout"
 msgstr ""
 
-#: header.php:38
+#: header.php:45
 msgid "Call"
 msgstr ""
 
-#: template-parts/hero/intro.php:100
+#: template-parts/hero/intro.php:121 template-parts/hero/order-panel.php:121
 msgid "Call us"
 msgstr ""
 
-#: inc/ajax.php:391 inc/settings.php:31
+#: inc/ajax.php:403 inc/settings.php:34
 msgid "Cash on delivery"
 msgstr ""
 
@@ -162,105 +185,105 @@ msgstr ""
 msgid "Charged"
 msgstr ""
 
-#: inc/setup.php:145
+#: inc/setup.php:148
 msgid "Checkout"
 msgstr ""
 
-#: inc/settings.php:29
+#: inc/settings.php:32
 msgid "Chemical-free"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:71 template-parts/hero/order-panel.php:76
-msgid "Choose product"
+#: template-parts/hero/order-panel.php:70
+msgid "Choose products"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:207
+#: template-parts/hero/order-panel.php:202
 msgid "Close"
 msgstr ""
 
-#: inc/settings.php:38
+#: inc/settings.php:41
 msgid "Competitive Pricing"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:200
+#: template-parts/hero/order-panel.php:195
 msgid "Confirm on WhatsApp"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:186 template-parts/hero/order-panel.php:231
+#: template-parts/hero/order-panel.php:181 template-parts/hero/order-panel.php:226
 msgid "Confirm order"
 msgstr ""
 
-#: inc/settings.php:33
+#: inc/facebook.php:210
+msgid "Connected. Reviews refresh automatically."
+msgstr ""
+
+#: inc/settings.php:36
 msgid "Contact us for a custom quotation."
 msgstr ""
 
-#: template-parts/hero/intro.php:90
+#: template-parts/hero/intro.php:111
 msgid "Copied"
 msgstr ""
 
-#: template-parts/hero/intro.php:91
+#: template-parts/hero/intro.php:112
 msgid "Copy"
 msgstr ""
 
-#: template-parts/hero/intro.php:90
+#: template-parts/hero/intro.php:111
 msgid "Copy number"
 msgstr ""
 
-#: inc/settings.php:42
+#: inc/settings.php:45
 msgid "Custom Bulk Orders"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:86
-msgid "Decrease quantity"
-msgstr ""
-
-#: inc/settings.php:293
+#: inc/settings.php:297
 msgid "Default language (when no multilingual plugin is active)"
 msgstr ""
 
-#: inc/ajax.php:364 inc/cart.php:122
+#: inc/ajax.php:376 inc/cart.php:122
 msgid "Delivery"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:103
+#: template-parts/hero/order-panel.php:88
 msgid "Delivery area"
 msgstr ""
 
-#: inc/setup.php:114
+#: inc/setup.php:116
 msgid "Delivery charge"
 msgstr ""
 
-#: inc/setup.php:121 template-parts/hero/order-panel.php:96
+#: inc/setup.php:123 template-parts/hero/order-panel.php:81
 #, php-format
 msgid "Delivery charge %s"
 msgstr ""
 
-#: inc/settings.php:292
+#: inc/settings.php:296
 msgid "Delivery charge — one line per zone: Label EN | Label BN | Charge. With a single line no area picker is shown."
 msgstr ""
 
-#: inc/setup.php:122
+#: inc/setup.php:124
 msgid "Delivery charge: free"
 msgstr ""
 
-#: inc/settings.php:291
+#: inc/settings.php:295
 msgid "Delivery charges"
 msgstr ""
 
-#: inc/ajax.php:364 inc/cart.php:121
+#: inc/ajax.php:376 inc/cart.php:121
 #, php-format
 msgid "Delivery — %s"
 msgstr ""
 
-#: inc/settings.php:39
+#: inc/settings.php:42
 msgid "Direct-from-producer rates"
 msgstr ""
 
-#: inc/settings.php:233
+#: inc/settings.php:235
 msgid "Eco হাট BD"
 msgstr ""
 
-#: inc/setup.php:214
+#: inc/setup.php:222
 msgid "Eco হাট BD needs WooCommerce for the ordering panel. Please install and activate WooCommerce."
 msgstr ""
 
@@ -268,11 +291,11 @@ msgstr ""
 msgid "Eco হাট BD: import sample categories, products and add-ons to preview the ordering panel?"
 msgstr ""
 
-#: inc/settings.php:286
+#: inc/settings.php:290
 msgid "Email address"
 msgstr ""
 
-#: inc/ajax.php:85 inc/setup.php:149
+#: inc/ajax.php:85 inc/setup.php:152
 msgid "Enter a valid 11-digit mobile number, e.g. 01712345678."
 msgstr ""
 
@@ -280,36 +303,52 @@ msgstr ""
 msgid "Enter a valid email address."
 msgstr ""
 
-#: inc/settings.php:24
+#: inc/settings.php:27
 msgid "Eyebrow"
 msgstr ""
 
-#: inc/settings.php:279
+#: inc/facebook.php:223
+msgid "Facebook Page ID or username (blank = taken from the Facebook page URL)"
+msgstr ""
+
+#: inc/settings.php:283
 msgid "Facebook page URL"
 msgstr ""
 
-#: inc/settings.php:301
+#: inc/facebook.php:55
+msgid "Facebook returned an unreadable response."
+msgstr ""
+
+#: inc/facebook.php:216
+msgid "Facebook reviews"
+msgstr ""
+
+#: inc/settings.php:305
 msgid "Flat zones defined below"
 msgstr ""
 
-#: template-parts/hero/intro.php:74
+#: template-parts/hero/intro.php:94
 msgid "Follow us"
 msgstr ""
 
-#: inc/setup.php:111
+#: inc/setup.php:113
 msgid "Free"
 msgstr ""
 
-#: inc/ajax.php:364 inc/setup.php:117
+#: inc/ajax.php:376 inc/setup.php:119
 msgid "Free delivery"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:40
+#: template-parts/hero/order-panel.php:38
 #, php-format
 msgid "Free delivery from %s"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:153
+#: inc/settings.php:25
+msgid "Freshness you can trust, Quality you'll love."
+msgstr ""
+
+#: template-parts/hero/order-panel.php:148
 msgid "Full delivery address"
 msgstr ""
 
@@ -317,19 +356,23 @@ msgstr ""
 msgid "Ghee pot"
 msgstr ""
 
-#: inc/settings.php:23
+#: inc/facebook.php:226
+msgid "Hand-picked reviews, used when Facebook is not connected — one per line: Name | Review"
+msgstr ""
+
+#: inc/settings.php:26
 msgid "Header button label"
 msgstr ""
 
-#: inc/settings.php:25
+#: inc/settings.php:28
 msgid "Headline (3–4 words)"
 msgstr ""
 
-#: inc/settings.php:239
+#: inc/settings.php:242
 msgid "Hero content"
 msgstr ""
 
-#: inc/settings.php:339
+#: inc/settings.php:343
 msgid "Hero image (making process, natural light works best)"
 msgstr ""
 
@@ -337,45 +380,37 @@ msgstr ""
 msgid "Hero ordering panel"
 msgstr ""
 
-#: inc/setup.php:158
+#: inc/setup.php:166
 #, php-format
 msgid "Hi! I just booked order #%s on your website. Please confirm."
 msgstr ""
 
-#: inc/setup.php:156
+#: inc/setup.php:157
 #, php-format
-msgid "Hi! I would like a bulk quotation for %1$s (%2$s) × %3$s."
+msgid "Hi! I would like a bulk quotation for: %s"
 msgstr ""
 
 #: inc/icons.php:34
 msgid "Honey jar"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:154
+#: template-parts/hero/order-panel.php:149
 msgid "House, road, area, thana, district"
 msgstr ""
 
-#: inc/settings.php:45
+#: inc/settings.php:48
 msgid "Image card caption"
-msgstr ""
-
-#: inc/settings.php:46
-msgid "Image card link text"
 msgstr ""
 
 #: inc/demo.php:198
 msgid "Import sample products"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:88
-msgid "Increase quantity"
-msgstr ""
-
 #: inc/product-meta.php:100
 msgid "Info pop-up details (Bangla) — English uses the main product description"
 msgstr ""
 
-#: inc/settings.php:281
+#: inc/settings.php:285
 msgid "Instagram profile URL"
 msgstr ""
 
@@ -383,19 +418,19 @@ msgstr ""
 msgid "Jaggery block"
 msgstr ""
 
-#: inc/settings.php:44
+#: inc/settings.php:47
 msgid "Jhenaidah, Bangladesh"
 msgstr ""
 
-#: inc/settings.php:28
+#: inc/settings.php:31
 msgid "Key point 1"
 msgstr ""
 
-#: inc/settings.php:29
+#: inc/settings.php:32
 msgid "Key point 2"
 msgstr ""
 
-#: inc/settings.php:30
+#: inc/settings.php:33
 msgid "Key point 3"
 msgstr ""
 
@@ -407,52 +442,70 @@ msgstr ""
 msgid "Label (Bangla)"
 msgstr ""
 
-#: header.php:31
+#: header.php:38
 msgid "Language"
+msgstr ""
+
+#: inc/facebook.php:210
+#, php-format
+msgid "Last check failed: %s"
 msgstr ""
 
 #: inc/icons.php:59
 msgid "Leaf"
 msgstr ""
 
-#: inc/settings.php:30
+#: inc/settings.php:33
 msgid "Leak-proof pack"
 msgstr ""
 
-#: inc/settings.php:250
+#: inc/settings.php:253
 msgid "Leave a field blank to use the built-in translated text. Bangla fields are shown to visitors browsing in Bangla."
 msgstr ""
 
-#: inc/settings.php:45
+#: inc/settings.php:48
 msgid "Made fresh every morning in Jhenaidah"
 msgstr ""
 
-#: inc/settings.php:26
+#: inc/settings.php:29
 msgid "Made from fresh morning sap, slow-boiled the traditional way. No sugar, no colour, no chemicals — just the real winter taste for your pitha and payesh."
 msgstr ""
 
-#: template-parts/hero/order-panel.php:147
+#: template-parts/hero/order-panel.php:142
 msgid "Mobile number"
 msgstr ""
 
-#: inc/settings.php:41
+#: inc/settings.php:44
 msgid "Nationwide, cash on delivery"
 msgstr ""
 
-#: inc/settings.php:24
+#: inc/settings.php:27
 msgid "New season · Limited stock"
 msgstr ""
 
-#: inc/settings.php:28
+#: inc/settings.php:31
 msgid "No added sugar"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:177
+#: template-parts/hero/order-panel.php:172
 msgid "No advance payment"
+msgstr ""
+
+#: inc/facebook.php:211
+msgid "Not connected yet. The manual rating and reviews below are shown instead."
+msgstr ""
+
+#: inc/facebook.php:72
+msgid "Not connected: add the Page ID and a Page access token."
 msgstr ""
 
 #: index.php:26
 msgid "Nothing found."
+msgstr ""
+
+#: template-parts/hero/order-panel.php:113
+#, php-format
+msgid "Nothing is wrong — orders over %s kg are confirmed by phone. Call us for a quotation."
 msgstr ""
 
 #: inc/icons.php:44
@@ -463,67 +516,67 @@ msgstr ""
 msgid "Once per order"
 msgstr ""
 
-#: inc/pricing.php:83
-#, php-format
-msgid "Only %s available in stock."
-msgstr ""
-
 #: inc/product-meta.php:105
 msgid "Optional add-ons"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:161
+#: template-parts/hero/order-panel.php:156
 msgid "Optional — e.g. call before delivery"
 msgstr ""
 
-#: inc/setup.php:140
+#: inc/setup.php:143
 #, php-format
 msgid "Order #%1$s · Total %2$s"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:196
+#: template-parts/hero/order-panel.php:191
 msgid "Order booked!"
 msgstr ""
 
-#: inc/settings.php:23
+#: inc/settings.php:26
 msgid "Order now"
 msgstr ""
 
-#: inc/settings.php:35
+#: inc/settings.php:38
 msgid "Order panel note"
 msgstr ""
 
-#: inc/settings.php:34
+#: inc/settings.php:37
 msgid "Order panel title"
 msgstr ""
 
-#: inc/settings.php:297
+#: inc/settings.php:301
 msgid "Order request — create an on-hold order, team confirms by phone (recommended)"
 msgstr ""
 
-#: inc/settings.php:34
+#: inc/settings.php:37
 msgid "Order your jaggery"
 msgstr ""
 
-#: inc/settings.php:242
+#: inc/settings.php:245
 msgid "Ordering & delivery"
 msgstr ""
 
-#: inc/settings.php:74
+#: inc/settings.php:76
 #, php-format
 msgid "Ordering more than %s KG?"
 msgstr ""
 
-#: inc/ajax.php:165
+#: template-parts/hero/order-panel.php:111
+#, php-format
+msgid "Ordering more than %s kg? Get a quotation."
+msgstr ""
+
+#: inc/ajax.php:174
 #, php-format
 msgid "Orders of more than %s KG are handled as bulk orders. Please contact us for a custom quotation."
 msgstr ""
 
-#: inc/settings.php:48
+#: inc/settings.php:50
 msgid "Our team will call you within 24 hours to confirm the order and delivery time."
 msgstr ""
 
-#: inc/setup.php:110
+#: inc/setup.php:112
 msgid "Out of stock"
 msgstr ""
 
@@ -535,7 +588,11 @@ msgstr ""
 msgid "Pack label for simple products (e.g. 1 kg tin)"
 msgstr ""
 
-#: inc/settings.php:35
+#: inc/facebook.php:224
+msgid "Page access token (kept private, never shown on the site)"
+msgstr ""
+
+#: inc/settings.php:38
 msgid "Pay only when your order is delivered"
 msgstr ""
 
@@ -543,15 +600,19 @@ msgstr ""
 msgid "Per item"
 msgstr ""
 
-#: inc/settings.php:284
+#: inc/settings.php:288
 msgid "Phone number"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:201
+#: template-parts/hero/order-panel.php:196
 msgid "Place another order"
 msgstr ""
 
-#: inc/ajax.php:97 inc/setup.php:150
+#: inc/pricing.php:181
+msgid "Please add at least one product."
+msgstr ""
+
+#: inc/ajax.php:97 inc/setup.php:153
 msgid "Please add your delivery address or order details."
 msgstr ""
 
@@ -559,51 +620,51 @@ msgstr ""
 msgid "Please choose a size."
 msgstr ""
 
-#: template-parts/hero/order-panel.php:224
+#: template-parts/hero/order-panel.php:219
 msgid "Please enable JavaScript to order online, or call us to order by phone."
 msgstr ""
 
-#: inc/setup.php:147
+#: inc/setup.php:150
 msgid "Please enter your full name."
 msgstr ""
 
-#: inc/ajax.php:94 inc/setup.php:148
+#: inc/ajax.php:94 inc/setup.php:151
 msgid "Please enter your mobile number."
 msgstr ""
 
-#: inc/ajax.php:102 inc/setup.php:151
+#: inc/ajax.php:102 inc/setup.php:154
 msgid "Please fix the highlighted fields."
 msgstr ""
 
-#: inc/settings.php:37
+#: inc/settings.php:40
 msgid "Point 1 text"
 msgstr ""
 
-#: inc/settings.php:36
+#: inc/settings.php:39
 msgid "Point 1 title"
 msgstr ""
 
-#: inc/settings.php:39
+#: inc/settings.php:42
 msgid "Point 2 text"
 msgstr ""
 
-#: inc/settings.php:38
+#: inc/settings.php:41
 msgid "Point 2 title"
 msgstr ""
 
-#: inc/settings.php:41
+#: inc/settings.php:44
 msgid "Point 3 text"
 msgstr ""
 
-#: inc/settings.php:40
+#: inc/settings.php:43
 msgid "Point 3 title"
 msgstr ""
 
-#: inc/settings.php:43
+#: inc/settings.php:46
 msgid "Point 4 text"
 msgstr ""
 
-#: inc/settings.php:42
+#: inc/settings.php:45
 msgid "Point 4 title"
 msgstr ""
 
@@ -611,11 +672,11 @@ msgstr ""
 msgid "Price (0 = free)"
 msgstr ""
 
-#: inc/settings.php:27
+#: inc/settings.php:30
 msgid "Price label"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:54
+#: template-parts/hero/order-panel.php:53
 msgid "Product categories"
 msgstr ""
 
@@ -623,40 +684,45 @@ msgstr ""
 msgid "Product name (Bangla)"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:46
+#: template-parts/hero/order-panel.php:45
 msgid "Products will appear here soon. Meanwhile, call or WhatsApp us to order."
 msgstr ""
 
-#: inc/settings.php:25
+#: inc/settings.php:28
 msgid "Pure Date Palm Jaggery"
 msgstr ""
 
-#: inc/settings.php:36
+#: inc/settings.php:39
 msgid "Quality Assured"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:84
-msgid "Quantity"
+#: inc/setup.php:163
+#, php-format
+msgid "Quantity of %s"
 msgstr ""
 
-#: inc/settings.php:289
+#: inc/settings.php:293
 #, php-format
 msgid "Quantity offers — one per line: minimum KG | discount % | free delivery (yes/no)"
 msgstr ""
 
-#: inc/settings.php:47
+#: inc/settings.php:49
 msgid "Rating label"
 msgstr ""
 
-#: inc/settings.php:283
-msgid "Rating shown in the hero (e.g. 4.9, blank hides it)"
+#: inc/settings.php:287
+msgid "Rating shown when Facebook is not connected (e.g. 4.9, blank hides it)"
 msgstr ""
 
-#: inc/setup.php:116
+#: inc/facebook.php:225
+msgid "Refresh reviews every (hours)"
+msgstr ""
+
+#: inc/setup.php:118
 msgid "Regular price"
 msgstr ""
 
-#: inc/settings.php:40
+#: inc/settings.php:43
 msgid "Reliable Delivery"
 msgstr ""
 
@@ -664,16 +730,17 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: inc/setup.php:154 template-parts/hero/order-panel.php:128
+#: inc/setup.php:159
+#, php-format
+msgid "Remove 1 from %s"
+msgstr ""
+
+#: inc/setup.php:155
 msgid "Request a quotation"
 msgstr ""
 
 #: inc/icons.php:49
 msgid "Rice & grains"
-msgstr ""
-
-#: inc/settings.php:46
-msgid "See how we make it"
 msgstr ""
 
 #: inc/icons.php:64
@@ -688,31 +755,35 @@ msgstr ""
 msgid "Show as a tab in the hero ordering panel"
 msgstr ""
 
-#: inc/settings.php:290
+#: inc/settings.php:282
+msgid "Show the utility bar above the header"
+msgstr ""
+
+#: inc/settings.php:294
 msgid "Show the “Add to cart” button in the order panel"
 msgstr ""
 
-#: inc/settings.php:342
-msgid "Shown as a small card in the left column, linked to your Facebook page."
+#: inc/settings.php:346
+msgid "Shown as a card in the left column, with the caption, rating, reviews and social links on top of it."
 msgstr ""
 
 #: inc/term-meta.php:47
 msgid "Shown to visitors browsing in Bangla. Not needed when Polylang/WPML translates categories."
 msgstr ""
 
-#: template-parts/hero/order-panel.php:81
-msgid "Size & quantity"
+#: inc/facebook.php:218
+msgid "Shows your Facebook Page rating and recommendations on the hero image. To connect: in Meta for Developers create an app, then use the Graph API Explorer to get a Page access token for your Page with the pages_read_user_content and pages_read_engagement permissions (exchange it for a long-lived token). Paste the Page ID and token here."
 msgstr ""
 
 #: header.php:18
 msgid "Skip to content"
 msgstr ""
 
-#: inc/settings.php:37
+#: inc/settings.php:40
 msgid "Small batches, checked before packing"
 msgstr ""
 
-#: inc/ajax.php:241 inc/setup.php:146
+#: inc/ajax.php:250 inc/setup.php:149
 msgid "Something went wrong. Please try again or call us."
 msgstr ""
 
@@ -720,7 +791,7 @@ msgstr ""
 msgid "Sorry, this size is out of stock."
 msgstr ""
 
-#: inc/ajax.php:384
+#: inc/ajax.php:396
 msgid "Special instructions:"
 msgstr ""
 
@@ -732,15 +803,15 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: inc/settings.php:27
+#: inc/settings.php:30
 msgid "Starts at"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:160
+#: template-parts/hero/order-panel.php:155
 msgid "Suggestions or special instructions (optional)"
 msgstr ""
 
-#: inc/settings.php:26
+#: inc/settings.php:29
 msgid "Supporting description"
 msgstr ""
 
@@ -752,11 +823,15 @@ msgstr ""
 msgid "Tabs follow the category order (drag & drop on the categories list)."
 msgstr ""
 
-#: inc/settings.php:31
+#: inc/settings.php:34
 msgid "Tag next to the price"
 msgstr ""
 
-#: inc/settings.php:43
+#: inc/settings.php:25
+msgid "Tagline"
+msgstr ""
+
+#: inc/settings.php:46
 msgid "Tailored quotes for shops & offices"
 msgstr ""
 
@@ -764,13 +839,8 @@ msgstr ""
 msgid "The panel uses the product short description, WooCommerce prices, variations and weights (for the bulk-order threshold). Bangla fields are optional when Polylang/WPML translates products."
 msgstr ""
 
-#: inc/ajax.php:139 inc/ajax.php:151
+#: inc/ajax.php:136 inc/ajax.php:158
 msgid "This item could not be added to the cart."
-msgstr ""
-
-#: inc/setup.php:153
-#, php-format
-msgid "This order is more than %s KG — we will send you a custom bulk quotation instead."
 msgstr ""
 
 #: inc/pricing.php:34
@@ -785,32 +855,36 @@ msgstr ""
 msgid "This product is no longer available."
 msgstr ""
 
-#: inc/ajax.php:272
+#: inc/ajax.php:281
 msgid "Too many orders from this connection. Please call us to complete your order."
 msgstr ""
 
-#: template-parts/hero/order-panel.php:175 template-parts/hero/order-panel.php:230
+#: template-parts/hero/order-panel.php:170 template-parts/hero/order-panel.php:225
 msgid "Total"
 msgstr ""
 
-#: inc/setup.php:136
+#: inc/setup.php:139
 #, php-format
 msgid "Total %s"
 msgstr ""
 
-#: inc/settings.php:240
+#: inc/settings.php:243
 msgid "Trust strip"
 msgstr ""
 
-#: inc/setup.php:144
+#: inc/settings.php:241
+msgid "Utility bar"
+msgstr ""
+
+#: inc/setup.php:147
 msgid "View cart"
 msgstr ""
 
-#: inc/ajax.php:407
+#: inc/ajax.php:419
 msgid "We could not place the order. Please call us and we will take it by phone."
 msgstr ""
 
-#: inc/settings.php:285
+#: inc/settings.php:289
 msgid "WhatsApp number (international format, digits only)"
 msgstr ""
 
@@ -818,15 +892,15 @@ msgstr ""
 msgid "Why shop with us"
 msgstr ""
 
-#: inc/settings.php:298
+#: inc/settings.php:302
 msgid "WooCommerce checkout — add to cart and go to checkout"
 msgstr ""
 
-#: inc/settings.php:302
+#: inc/settings.php:306
 msgid "WooCommerce shipping zones (calculated at checkout)"
 msgstr ""
 
-#: inc/settings.php:282
+#: inc/settings.php:286
 msgid "X (Twitter) profile URL (optional)"
 msgstr ""
 
@@ -834,20 +908,20 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: inc/setup.php:138
+#: inc/setup.php:141
 #, php-format
 msgid "You save %s on this order"
 msgstr ""
 
-#: inc/settings.php:280
+#: inc/settings.php:284
 msgid "YouTube channel URL"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:135
+#: template-parts/hero/order-panel.php:130
 msgid "Your details"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:142
+#: template-parts/hero/order-panel.php:137
 msgid "Your name"
 msgstr ""
 
@@ -855,30 +929,26 @@ msgstr ""
 msgid "Your session expired. Please refresh the page and try again."
 msgstr ""
 
-#: inc/settings.php:47
+#: inc/settings.php:49
 msgid "customer rating"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:143
+#: template-parts/hero/order-panel.php:138
 msgid "e.g. Rahim Uddin"
 msgstr ""
 
-#: inc/setup.php:159
+#: inc/setup.php:167
 msgid "kg"
 msgstr ""
 
-#: template-parts/hero/order-panel.php:122
-msgid "optional"
-msgstr ""
-
-#: inc/setup.php:160
+#: inc/setup.php:168
 msgid "pcs"
 msgstr ""
 
-#: inc/setup.php:112
+#: inc/setup.php:114
 msgid "per item"
 msgstr ""
 
-#: inc/setup.php:113
+#: inc/setup.php:115
 msgid "per order"
 msgstr ""

@@ -1,9 +1,12 @@
 /**
  * Eco হাট BD — hero ordering panel.
  *
- * Flow: category → 1. product (accordion, open by default, folds after a choice)
- *       → 2. size & quantity (always visible) → 3. your details (accordion, opens
- *       after the first size/quantity change) → summary → confirm.
+ * Flow: category tabs → 1. choose products (every product has its own − / +
+ *       stepper, so any mix can be ordered) → 2. your details (accordion, opens
+ *       after the first quantity change) → summary → confirm.
+ *
+ * Each product is ordered in its smallest in-stock pack (normally 1 kg).
+ * Offers, free delivery and the bulk limit use the total weight of the order.
  *
  * Shows an instant estimate, then replaces it with the authoritative server quote
  * (?wc-ajax=ecohaat_quote). Booking posts to ?wc-ajax=ecohaat_book_order.
@@ -39,6 +42,23 @@
 		}
 	} );
 
+	// Review quotes on the hero image: show one at a time, rotate every 6 s.
+	( function () {
+		var box = document.querySelector( '[data-eh="reviews"]' );
+		var quotes = box ? box.querySelectorAll( '.eh-review' ) : [];
+		if ( quotes.length < 2 || ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) { return; }
+		var i = 0;
+		var paused = false;
+		box.addEventListener( 'mouseenter', function () { paused = true; } );
+		box.addEventListener( 'mouseleave', function () { paused = false; } );
+		setInterval( function () {
+			if ( paused || document.hidden ) { return; }
+			quotes[ i ].hidden = true;
+			i = ( i + 1 ) % quotes.length;
+			quotes[ i ].hidden = false;
+		}, 6000 );
+	} )();
+
 	var cfg = window.ecohaatOrder;
 	var root = document.getElementById( 'order' );
 	if ( ! cfg || ! root || ! cfg.catalog || ! cfg.catalog.length ) {
@@ -58,20 +78,13 @@
 	var nodes = {
 		tabs: Array.prototype.slice.call( root.querySelectorAll( '.eh-tab' ) ),
 		products: el( 'products' ),
-		productValue: el( 'product-value' ),
-		accProduct: el( 'acc-product' ),
 		accDetails: el( 'acc-details' ),
 		detailsValue: el( 'details-value' ),
-		options: el( 'options' ),
-		addons: el( 'addons' ),
-		addonsGroup: el( 'addons-group' ),
-		qty: el( 'qty' ),
 		weight: el( 'weight' ),
 		summary: el( 'summary' ),
 		summaryList: el( 'summary-list' ),
 		total: el( 'total' ),
 		nudge: el( 'nudge' ),
-		bulkAlert: el( 'bulk-alert' ),
 		bulkText: el( 'bulk-text' ),
 		bulkLink: el( 'bulk-link' ),
 		addBtn: el( 'add-to-cart' ),
@@ -79,6 +92,8 @@
 		feedback: el( 'feedback' ),
 		info: el( 'info' ),
 		fillHint: el( 'fill-hint' ),
+		bulkNote: el( 'bulk-note' ),
+		fillHintText: el( 'fill-hint-text' ),
 		delivery: el( 'delivery' ),
 		deliveryText: el( 'delivery-text' ),
 		success: el( 'success' ),
@@ -140,31 +155,48 @@
 	var zoneInput = form.querySelector( 'input[name="zone"]:checked' ) || form.querySelector( 'input[name="zone"]' );
 	var state = {
 		cat: 0,
-		product: null,
-		option: null,
-		qty: 1,
-		addons: [],
+		qty: {},    // product id → number of packs.
+		addons: {}, // product id → chosen add-on ids.
 		zone: zoneInput ? zoneInput.value : '',
 		quote: null,
+		lastQuote: null,
+		quoteError: false,
 		busy: false,
 		detailsTouched: false,
 	};
+	var rows = {}; // product id → DOM references of its row in the current tab.
+	var fillHintDefault = nodes.fillHintText ? nodes.fillHintText.textContent : '';
 
 	function cat() { return catalog[ state.cat ]; }
-	function product() {
-		var list = cat().products;
-		for ( var i = 0; i < list.length; i++ ) { if ( list[ i ].id === state.product ) { return list[ i ]; } }
-		return null;
+
+	// Every product across all tabs (a product can sit in more than one category).
+	var products = [];
+	var byId = {};
+	catalog.forEach( function ( c ) {
+		c.products.forEach( function ( p ) {
+			if ( ! byId[ p.id ] ) { byId[ p.id ] = p; products.push( p ); }
+		} );
+	} );
+
+	// The pack a product is ordered in: the lightest in-stock option (normally 1 kg).
+	function unitOption( p ) {
+		var best = null;
+		p.options.forEach( function ( o ) {
+			if ( ! o.inStock ) { return; }
+			if ( ! best || ( o.weight > 0 && ( ! ( best.weight > 0 ) || o.weight < best.weight ) ) ) { best = o; }
+		} );
+		return best;
 	}
-	function option() {
-		var p = product();
-		if ( ! p ) { return null; }
-		for ( var i = 0; i < p.options.length; i++ ) { if ( p.options[ i ].id === state.option ) { return p.options[ i ]; } }
-		return null;
-	}
-	function firstInStock( options ) {
-		for ( var i = 0; i < options.length; i++ ) { if ( options[ i ].inStock ) { return options[ i ]; } }
-		return null;
+	function qtyOf( id ) { return state.qty[ id ] || 0; }
+
+	// Products with a quantity, in catalog order.
+	function picks() {
+		var list = [];
+		products.forEach( function ( p ) {
+			var o = unitOption( p );
+			if ( o && qtyOf( p.id ) > 0 ) { list.push( { p: p, o: o, qty: qtyOf( p.id ) } ); }
+		} );
+		return list;
 	}
 
 	/* ---------- Accordion ---------- */
@@ -180,11 +212,9 @@
 	function isOpen( acc ) {
 		return acc && acc.classList.contains( 'is-open' );
 	}
-	[ nodes.accProduct, nodes.accDetails ].forEach( function ( acc ) {
-		acc.querySelector( '.eh-acc__head' ).addEventListener( 'click', function () {
-			setOpen( acc, ! isOpen( acc ) );
-			if ( acc === nodes.accDetails ) { state.detailsTouched = true; }
-		} );
+	nodes.accDetails.querySelector( '.eh-acc__head' ).addEventListener( 'click', function () {
+		setOpen( nodes.accDetails, ! isOpen( nodes.accDetails ) );
+		state.detailsTouched = true;
 	} );
 
 	function openDetails( focus ) {
@@ -203,14 +233,11 @@
 
 	function renderProducts() {
 		nodes.products.textContent = '';
+		rows = {};
 		cat().products.forEach( function ( p ) {
-			var label = make( 'label', 'eh-product' );
-			var input = make( 'input' );
-			input.type = 'radio';
-			input.name = 'product';
-			input.value = p.id;
-			input.checked = p.id === state.product;
-			input.disabled = ! firstInStock( p.options );
+			var o = unitOption( p );
+			var item = make( 'div', 'eh-pitem' + ( o ? '' : ' is-disabled' ) );
+			item.setAttribute( 'role', 'listitem' );
 
 			var thumb = make( 'span', 'eh-product__thumb' );
 			if ( p.image ) {
@@ -225,95 +252,118 @@
 				thumb.innerHTML = cat().iconSvg; // Theme-generated SVG.
 			}
 
-			var body = make( 'span', 'eh-product__body' );
-			body.appendChild( make( 'span', 'eh-product__name', p.name ) );
-
-			var price = make( 'span', 'eh-product__price' );
-			if ( input.disabled ) {
-				price.textContent = t.outOfStock;
-			} else {
-				price.appendChild( make( 'b', '', money( p.from.price ) ) );
-				price.appendChild( make( 'small', '', '/ ' + p.from.label ) );
-			}
-
-			label.appendChild( input );
-			label.appendChild( thumb );
-			label.appendChild( body );
-			label.appendChild( price );
-
-			var item = make( 'div', 'eh-pitem' );
-			item.appendChild( label );
+			var body = make( 'span', 'eh-pitem__body' );
+			var head = make( 'span', 'eh-pitem__name' );
+			head.appendChild( make( 'span', 'eh-product__name', p.name ) );
 			var info = make( 'button', 'eh-pinfo' );
 			info.type = 'button';
 			info.setAttribute( 'data-product', p.id );
 			info.setAttribute( 'aria-label', sprintf( t.aboutProduct, p.name ) );
 			info.innerHTML = cfg.infoIcon; // Theme-generated SVG.
-			item.appendChild( info );
-			nodes.products.appendChild( item );
-		} );
-		var p = product();
-		nodes.productValue.textContent = p ? p.name : '';
-	}
+			head.appendChild( info );
+			body.appendChild( head );
 
-	function renderOptions() {
-		var p = product();
-		nodes.options.textContent = '';
-		if ( ! p ) { return; }
-		p.options.forEach( function ( o ) {
-			var label = make( 'label', 'eh-chip' );
-			var input = make( 'input' );
-			input.type = 'radio';
-			input.name = 'option';
-			input.value = o.id;
-			input.checked = o.id === state.option;
-			input.disabled = ! o.inStock;
-
-			var tier = tierFor( o.weight );
-			var text = make( 'span', 'eh-chip__text' );
-			if ( tier && tier.percent > 0 && o.inStock ) {
-				text.appendChild( make( 'span', 'eh-chip__tag', sprintf( t.offerPct, local( tier.percent ) ) ) );
-			}
-			text.appendChild( make( 'span', 'eh-chip__size', o.label ) );
-			var price = make( 'span', 'eh-chip__price' );
-			if ( ! o.inStock ) {
+			var price = make( 'span', 'eh-product__price' );
+			if ( ! o ) {
 				price.textContent = t.outOfStock;
-			} else if ( tier && tier.percent > 0 ) {
-				price.appendChild( make( 'b', '', money( o.price * ( 1 - tier.percent / 100 ) ) ) );
-				price.appendChild( make( 'del', '', money( o.price ) ) );
 			} else {
 				price.appendChild( make( 'b', '', money( o.price ) ) );
+				price.appendChild( make( 'small', '', '/ ' + o.label ) );
 			}
-			text.appendChild( price );
-			if ( tier && tier.free && o.inStock ) {
-				text.appendChild( make( 'span', 'eh-chip__perk', t.freeDelivery ) );
+			body.appendChild( price );
+
+			item.appendChild( thumb );
+			item.appendChild( body );
+
+			var ref = { item: item, option: o };
+			if ( o ) {
+				var stepper = make( 'span', 'eh-stepper eh-stepper--sm' );
+				ref.dec = make( 'button', 'eh-stepper__btn' );
+				ref.dec.type = 'button';
+				ref.dec.setAttribute( 'data-step', '-1' );
+				ref.dec.setAttribute( 'data-product', p.id );
+				ref.dec.setAttribute( 'aria-label', sprintf( t.decrease, p.name ) );
+				ref.dec.innerHTML = cfg.minusIcon; // Theme-generated SVG.
+				ref.input = make( 'input', 'eh-stepper__input' );
+				ref.input.type = 'text';
+				ref.input.inputMode = 'numeric';
+				ref.input.autocomplete = 'off';
+				ref.input.setAttribute( 'data-product', p.id );
+				ref.input.setAttribute( 'aria-label', sprintf( t.quantityOf, p.name ) + ' (' + o.label + ')' );
+				ref.inc = make( 'button', 'eh-stepper__btn' );
+				ref.inc.type = 'button';
+				ref.inc.setAttribute( 'data-step', '1' );
+				ref.inc.setAttribute( 'data-product', p.id );
+				ref.inc.setAttribute( 'aria-label', sprintf( t.increase, p.name ) );
+				ref.inc.innerHTML = cfg.plusIcon; // Theme-generated SVG.
+				stepper.appendChild( ref.dec );
+				stepper.appendChild( ref.input );
+				stepper.appendChild( ref.inc );
+				item.appendChild( stepper );
 			}
 
-			label.appendChild( input );
-			label.appendChild( text );
-			nodes.options.appendChild( label );
+			if ( o && p.addons && p.addons.length ) {
+				ref.addons = make( 'div', 'eh-addons' );
+				p.addons.forEach( function ( a ) {
+					var label = make( 'label', 'eh-addon' );
+					var input = make( 'input' );
+					input.type = 'checkbox';
+					input.name = 'addons[]';
+					input.value = a.id;
+					input.setAttribute( 'data-product', p.id );
+					input.checked = ( state.addons[ p.id ] || [] ).indexOf( a.id ) !== -1;
+					var text = make( 'span', 'eh-addon__text' );
+					text.appendChild( make( 'span', 'eh-addon__label', a.label ) );
+					text.appendChild( make( 'span', 'eh-addon__price' + ( a.price > 0 ? '' : ' is-free' ), a.price > 0 ? '+' + money( a.price ) + ' ' + ( a.mode === 'item' ? t.perItem : t.perOrder ) : t.free ) );
+					label.appendChild( input );
+					label.appendChild( text );
+					ref.addons.appendChild( label );
+				} );
+				item.appendChild( ref.addons );
+			}
+
+			rows[ p.id ] = ref;
+			nodes.products.appendChild( item );
+		} );
+		updateRows();
+	}
+
+	// Reflect quantities in the visible rows and the category tabs.
+	function updateRows() {
+		Object.keys( rows ).forEach( function ( id ) {
+			var ref = rows[ id ];
+			var o = ref.option;
+			var q = qtyOf( id );
+			ref.item.classList.toggle( 'is-active', q > 0 );
+			if ( ! ref.input ) { return; }
+			if ( document.activeElement !== ref.input ) { ref.input.value = local( q ); }
+			ref.dec.disabled = q <= 0;
+			ref.inc.disabled = q >= o.max;
+			if ( ref.addons ) { ref.addons.hidden = q <= 0; }
+		} );
+		nodes.tabs.forEach( function ( tab, i ) {
+			var count = 0;
+			catalog[ i ].products.forEach( function ( p ) { if ( qtyOf( p.id ) > 0 ) { count++; } } );
+			tab.classList.toggle( 'has-items', count > 0 );
+			tab.setAttribute( 'data-count', count ? local( count ) : '' );
 		} );
 	}
 
-	function renderAddons() {
-		var p = product();
-		nodes.addons.textContent = '';
-		var has = p && p.addons && p.addons.length;
-		nodes.addonsGroup.hidden = ! has;
-		if ( ! has ) { return; }
-		p.addons.forEach( function ( a ) {
-			var label = make( 'label', 'eh-addon' );
-			var input = make( 'input' );
-			input.type = 'checkbox';
-			input.name = 'addons[]';
-			input.value = a.id;
-			input.checked = state.addons.indexOf( a.id ) !== -1;
-			var text = make( 'span', 'eh-addon__text' );
-			text.appendChild( make( 'span', 'eh-addon__label', a.label ) );
-			text.appendChild( make( 'span', 'eh-addon__price' + ( a.price > 0 ? '' : ' is-free' ), a.price > 0 ? '+' + money( a.price ) + ' ' + ( a.mode === 'item' ? t.perItem : t.perOrder ) : t.free ) );
-			label.appendChild( input );
-			label.appendChild( text );
-			nodes.addons.appendChild( label );
-		} );
+	function setQty( id, n, keepInput ) {
+		var p = byId[ id ];
+		var o = p && unitOption( p );
+		if ( ! o ) { return; }
+		n = parseInt( n, 10 ) || 0;
+		n = Math.max( 0, Math.min( o.max, n ) );
+		if ( n > 0 ) {
+			state.qty[ id ] = n;
+		} else {
+			delete state.qty[ id ];
+		}
+		if ( ! keepInput && rows[ id ] && rows[ id ].input ) { rows[ id ].input.value = local( n ); }
+		updateRows();
+		update();
+		if ( n > 0 ) { afterSizeInteraction(); }
 	}
 
 	function row( term, value, cls, sub ) {
@@ -329,15 +379,18 @@
 	function renderSummary( q, pending ) {
 		nodes.summaryList.textContent = '';
 		nodes.summary.classList.toggle( 'is-pending', !! pending );
+		nodes.summary.hidden = ! q;
 		if ( ! q ) {
 			nodes.total.textContent = '—';
 			if ( nodes.mbarTotal ) { nodes.mbarTotal.textContent = '—'; }
 			nodes.nudge.hidden = true;
 			return;
 		}
-		row( q.product, money( q.subtotal ), 'is-item', q.option + ' × ' + local( q.quantity ) );
-		q.addons.forEach( function ( a ) {
-			row( '+ ' + a.label, a.amount > 0 ? money( a.amount ) : t.free, 'is-addon' );
+		q.lines.forEach( function ( l ) {
+			row( l.product, money( l.subtotal ), 'is-item', l.option + ' × ' + local( l.quantity ) );
+			l.addons.forEach( function ( a ) {
+				row( '+ ' + a.label, a.amount > 0 ? money( a.amount ) : t.free, 'is-addon' );
+			} );
 		} );
 		if ( q.discount > 0 ) {
 			var off = make( 'span', '', money( -q.discount ) );
@@ -385,22 +438,22 @@
 
 	function refreshActions() {
 		var bulk = !! ( state.lastQuote && state.lastQuote.isBulk );
+		var hasItems = picks().length > 0;
 		var ready = formReady();
-		if ( nodes.addBtn ) { nodes.addBtn.disabled = bulk || state.busy; }
-		nodes.bookBtn.disabled = bulk || state.busy || ! ready;
-		nodes.bookBtn.setAttribute( 'aria-describedby', ready ? '' : 'eh-fill-hint' );
-		nodes.fillHint.hidden = ready || bulk;
+		if ( nodes.addBtn ) { nodes.addBtn.disabled = bulk || state.busy || ! hasItems; }
+		nodes.bookBtn.disabled = bulk || state.busy || ! ready || ! hasItems;
+		nodes.bookBtn.setAttribute( 'aria-describedby', ready && hasItems ? '' : 'eh-fill-hint' );
+		nodes.fillHint.hidden = ( ready && hasItems ) || bulk;
+		if ( nodes.fillHintText ) { nodes.fillHintText.textContent = hasItems ? fillHintDefault : t.chooseFirst; }
 	}
 
 	function renderBulk( q ) {
-		var bulk = !! ( q && q.isBulk );
 		state.lastQuote = q;
-		nodes.bulkAlert.hidden = ! bulk;
 		refreshActions();
-		if ( bulk ) {
-			nodes.bulkText.textContent = sprintf( t.bulkReached, t.thresholdKg );
-			var msg = sprintf( t.quoteMessage, q.product, q.option, local( q.quantity ) );
-			nodes.bulkLink.href = cfg.whatsapp ? cfg.whatsapp + '?text=' + encodeURIComponent( msg ) : ( cfg.phoneHref || '#' );
+		// No phone number set: the "Call us" button falls back to WhatsApp with the order listed.
+		if ( q && q.isBulk && nodes.bulkLink && ! /^tel:/.test( nodes.bulkLink.getAttribute( 'href' ) ) && cfg.whatsapp ) {
+			var list = q.lines.map( function ( l ) { return l.product + ' (' + l.option + ' × ' + local( l.quantity ) + ')'; } ).join( ', ' );
+			nodes.bulkLink.href = cfg.whatsapp + '?text=' + encodeURIComponent( sprintf( t.quoteMessage, list ) );
 		}
 	}
 
@@ -408,21 +461,46 @@
 
 	// Instant estimate mirroring inc/pricing.php; replaced by the server quote.
 	function estimate() {
-		var p = product();
-		var o = option();
-		if ( ! p || ! o ) { return null; }
-		var qty = state.qty;
-		var perItem = 0;
-		var perOrder = 0;
+		var chosen = picks();
+		if ( ! chosen.length ) { return null; }
 		var lines = [];
-		p.addons.forEach( function ( a ) {
-			if ( state.addons.indexOf( a.id ) === -1 ) { return; }
-			if ( a.mode === 'item' ) { perItem += a.price; } else { perOrder += a.price; }
-			lines.push( { id: a.id, label: a.label, price: a.price, mode: a.mode, amount: a.mode === 'item' ? a.price * qty : a.price } );
+		var subtotal = 0;
+		var addonsTotal = 0;
+		var weight = 0;
+		var units = 0;
+		var regularGap = 0;
+		chosen.forEach( function ( x ) {
+			var qty = x.qty;
+			var perItem = 0;
+			var perOrder = 0;
+			var addons = [];
+			var ids = state.addons[ x.p.id ] || [];
+			( x.p.addons || [] ).forEach( function ( a ) {
+				if ( ids.indexOf( a.id ) === -1 ) { return; }
+				if ( a.mode === 'item' ) { perItem += a.price; } else { perOrder += a.price; }
+				addons.push( { id: a.id, label: a.label, price: a.price, mode: a.mode, amount: a.mode === 'item' ? a.price * qty : a.price } );
+			} );
+			var line = {
+				productId: x.p.id,
+				variationId: x.p.type === 'variable' ? x.o.id : 0,
+				product: x.p.name,
+				option: x.o.label,
+				quantity: qty,
+				unitPrice: x.o.price,
+				regularPrice: x.o.regular,
+				subtotal: x.o.price * qty,
+				addons: addons,
+				addonsTotal: perItem * qty + perOrder,
+				weightKg: x.o.weight * qty,
+			};
+			lines.push( line );
+			subtotal += line.subtotal;
+			addonsTotal += line.addonsTotal;
+			weight += line.weightKg;
+			units += qty;
+			regularGap += Math.max( 0, ( x.o.regular - x.o.price ) * qty );
 		} );
-		var weight = o.weight * qty;
 		var tier = tierFor( weight );
-		var subtotal = o.price * qty;
 		var discount = tier ? Math.round( subtotal * tier.percent / 100 ) : 0;
 		var zoneKeys = Object.keys( cfg.zones || {} );
 		var zone = cfg.zones && cfg.zones[ state.zone ];
@@ -438,13 +516,10 @@
 			return false;
 		} );
 		return {
-			product: p.name,
-			option: o.label,
-			quantity: qty,
-			unitPrice: o.price,
+			lines: lines,
+			quantity: units,
 			subtotal: subtotal,
-			addons: lines,
-			addonsTotal: perItem * qty + perOrder,
+			addonsTotal: addonsTotal,
 			discount: discount,
 			discountPct: tier ? tier.percent : 0,
 			freeDelivery: free,
@@ -455,21 +530,23 @@
 			delivery: delivery,
 			deliveryRegular: deliveryRegular,
 			deliveryNote: zone ? '' : t.atCheckout,
-			savings: Math.max( 0, ( o.regular - o.price ) * qty ) + discount + ( free ? deliveryRegular : 0 ),
+			savings: regularGap + discount + ( free ? deliveryRegular : 0 ),
 			weightKg: weight,
 			isBulk: bulkKg > 0 && weight > bulkKg + 1e-9,
-			total: subtotal + perItem * qty + perOrder - discount + delivery,
+			total: subtotal + addonsTotal - discount + delivery,
 		};
 	}
 
 	function payload( extra ) {
-		var p = product();
 		var data = new URLSearchParams();
-		data.append( 'product_id', p ? p.id : 0 );
-		data.append( 'variation_id', p && p.type === 'variable' ? state.option : 0 );
-		data.append( 'quantity', state.qty );
+		picks().forEach( function ( x, i ) {
+			var key = 'items[' + i + ']';
+			data.append( key + '[product_id]', x.p.id );
+			data.append( key + '[variation_id]', x.p.type === 'variable' ? x.o.id : 0 );
+			data.append( key + '[quantity]', x.qty );
+			( state.addons[ x.p.id ] || [] ).forEach( function ( id ) { data.append( key + '[addons][]', id ); } );
+		} );
 		data.append( 'zone', state.zone );
-		state.addons.forEach( function ( id ) { data.append( 'addons[]', id ); } );
 		if ( extra ) {
 			Object.keys( extra ).forEach( function ( k ) { data.append( k, extra[ k ] ); } );
 		}
@@ -497,18 +574,34 @@
 	var quoteCtrl = null;
 	var quoteSeq = 0;
 
-	function showWeight( w ) {
-		nodes.weight.textContent = w ? sprintf( t.totalWeight, kg( w ) ) : '';
+	// "Total 3 kg · ৳1,773" beside the delivery pill: products after discount, before delivery.
+	// At the bulk limit it also shows the "get a quotation — call us" notice.
+	function showPicked( q ) {
+		nodes.weight.hidden = ! q;
+		if ( nodes.bulkNote ) {
+			// One yellow banner: at the limit it offers a quotation; above it, it explains why ordering is paused.
+			var over = !! ( q && q.isBulk );
+			nodes.bulkNote.hidden = ! ( q && bulkKg > 0 && q.weightKg >= bulkKg - 1e-9 );
+			nodes.bulkNote.classList.toggle( 'is-over', over );
+			nodes.bulkText.textContent = nodes.bulkNote.getAttribute( over ? 'data-over' : 'data-near' );
+		}
+		if ( ! q ) { nodes.weight.textContent = ''; return; }
+		var amount = q.subtotal + q.addonsTotal - q.discount;
+		nodes.weight.textContent = ( q.weightKg ? sprintf( t.totalWeight, kg( q.weightKg ) ) + ' · ' : '' ) + money( amount );
 	}
 
 	function update() {
 		var est = estimate();
 		state.quote = null;
-		renderSummary( est, true );
+		renderSummary( est, !! est );
 		renderBulk( est );
-		showWeight( est && est.weightKg );
+		showPicked( est );
 		clearTimeout( quoteTimer );
-		if ( ! est ) { return; }
+		if ( ! est ) {
+			quoteSeq++; // Ignore any quote still in flight.
+			if ( quoteCtrl ) { quoteCtrl.abort(); }
+			return;
+		}
 		quoteTimer = setTimeout( fetchQuote, 140 );
 	}
 
@@ -520,12 +613,14 @@
 			.then( function ( res ) {
 				if ( seq !== quoteSeq ) { return; }
 				if ( res.success ) {
+					if ( state.quoteError ) { state.quoteError = false; setFeedback( '' ); }
 					state.quote = res.data;
 					renderSummary( res.data, false );
 					renderBulk( res.data );
-					showWeight( res.data.weightKg );
+					showPicked( res.data );
 				} else {
 					renderSummary( estimate(), false );
+					state.quoteError = true;
 					setFeedback( ( res.data && res.data.message ) || t.genericError, 'error' );
 				}
 			} )
@@ -545,41 +640,10 @@
 			tab.tabIndex = on ? 0 : -1;
 			if ( on && focus ) { tab.focus(); }
 		} );
-		var first = null;
-		cat().products.some( function ( p ) { if ( firstInStock( p.options ) ) { first = p; return true; } return false; } );
-		selectProduct( first ? first.id : cat().products[ 0 ].id );
-		setOpen( nodes.accProduct, true );
-	}
-
-	function selectProduct( id ) {
-		var previous = option();
-		state.product = id;
-		state.addons = [];
-		var p = product();
-		var keep = null;
-		if ( previous && p ) {
-			p.options.forEach( function ( o ) { if ( o.inStock && o.label === previous.label ) { keep = o; } } );
-		}
-		var chosen = keep || ( p ? firstInStock( p.options ) : null );
-		state.option = chosen ? chosen.id : null;
 		renderProducts();
-		renderOptions();
-		renderAddons();
-		clampQty();
-		update();
 	}
 
-	function clampQty() {
-		var o = option();
-		var max = o ? o.max : 999;
-		var n = parseInt( ascii( state.qty ), 10 );
-		if ( ! n || n < 1 ) { n = 1; }
-		if ( n > max ) { n = max; }
-		state.qty = n;
-		nodes.qty.value = local( n );
-	}
-
-	// After the first size/quantity choice, reveal "Your details".
+	// After the first quantity change, reveal "Your details".
 	function afterSizeInteraction() {
 		if ( ! state.detailsTouched && ! isOpen( nodes.accDetails ) ) {
 			state.detailsTouched = true;
@@ -737,8 +801,7 @@
 	/* ---------- Product info pop-up ---------- */
 
 	function openInfo( id ) {
-		var p = null;
-		cat().products.forEach( function ( x ) { if ( x.id === id ) { p = x; } } );
+		var p = byId[ id ];
 		if ( ! p || ! nodes.info ) { return; }
 		var media = el( 'info-media', nodes.info );
 		media.textContent = '';
@@ -790,51 +853,42 @@
 		} );
 	} );
 
-	// A click on a product (even the pre-selected one) confirms it and folds step 1.
+	// Steppers inside the product rows.
 	nodes.products.addEventListener( 'click', function ( e ) {
-		var label = e.target.closest( '.eh-product' );
-		if ( ! label ) { return; }
-		if ( label.querySelector( 'input' ).disabled ) { return; }
-		// Selection itself happens in the change handler below.
-		clearTimeout( state.foldTimer );
-		state.foldTimer = setTimeout( function () { setOpen( nodes.accProduct, false ); }, 180 );
+		var btn = e.target.closest( '[data-step]' );
+		if ( ! btn || btn.disabled ) { return; }
+		var id = btn.getAttribute( 'data-product' );
+		setQty( id, qtyOf( id ) + parseInt( btn.getAttribute( 'data-step' ), 10 ) );
+	} );
+	nodes.products.addEventListener( 'input', function ( e ) {
+		if ( ! e.target.classList.contains( 'eh-stepper__input' ) ) { return; }
+		var digits = ascii( e.target.value ).replace( /\D/g, '' );
+		if ( digits !== '' ) { setQty( e.target.getAttribute( 'data-product' ), parseInt( digits, 10 ), true ); }
+	} );
+	nodes.products.addEventListener( 'focusout', function ( e ) {
+		if ( ! e.target.classList.contains( 'eh-stepper__input' ) ) { return; }
+		var id = e.target.getAttribute( 'data-product' );
+		e.target.value = local( qtyOf( id ) );
+		updateRows();
+	} );
+	nodes.products.addEventListener( 'keydown', function ( e ) {
+		if ( ! e.target.classList.contains( 'eh-stepper__input' ) ) { return; }
+		var id = e.target.getAttribute( 'data-product' );
+		if ( e.key === 'ArrowUp' ) { e.preventDefault(); setQty( id, qtyOf( id ) + 1 ); }
+		if ( e.key === 'ArrowDown' ) { e.preventDefault(); setQty( id, qtyOf( id ) - 1 ); }
+		if ( e.key === 'Enter' ) { e.preventDefault(); e.target.blur(); }
 	} );
 
 	form.addEventListener( 'change', function ( e ) {
 		var target = e.target;
-		if ( target.name === 'option' ) {
-			state.option = parseInt( target.value, 10 );
-			clampQty();
-			update();
-			afterSizeInteraction();
-		} else if ( target.name === 'addons[]' ) {
-			state.addons = Array.prototype.map.call( nodes.addons.querySelectorAll( 'input:checked' ), function ( i ) { return i.value; } );
+		if ( target.name === 'addons[]' ) {
+			var id = target.getAttribute( 'data-product' );
+			state.addons[ id ] = Array.prototype.map.call( rows[ id ].addons.querySelectorAll( 'input:checked' ), function ( i ) { return i.value; } );
 			update();
 		} else if ( target.name === 'zone' ) {
 			state.zone = target.value;
 			update();
 		}
-	} );
-	// Keyboard selection of products (arrow keys fire change without click).
-	nodes.products.addEventListener( 'change', function ( e ) {
-		if ( e.target.name === 'product' && parseInt( e.target.value, 10 ) !== state.product ) {
-			selectProduct( parseInt( e.target.value, 10 ) );
-			var checked = nodes.products.querySelector( 'input:checked' );
-			if ( checked ) { checked.focus(); }
-		}
-	} );
-
-	el( 'qty-dec' ).addEventListener( 'click', function () { state.qty = Math.max( 1, state.qty - 1 ); clampQty(); update(); afterSizeInteraction(); } );
-	el( 'qty-inc' ).addEventListener( 'click', function () { state.qty = state.qty + 1; clampQty(); update(); afterSizeInteraction(); } );
-	nodes.qty.addEventListener( 'input', function () {
-		var n = parseInt( ascii( nodes.qty.value ).replace( /\D/g, '' ), 10 );
-		if ( n > 0 ) { state.qty = n; update(); }
-	} );
-	nodes.qty.addEventListener( 'change', afterSizeInteraction );
-	nodes.qty.addEventListener( 'blur', function () { clampQty(); update(); } );
-	nodes.qty.addEventListener( 'keydown', function ( e ) {
-		if ( e.key === 'ArrowUp' ) { e.preventDefault(); el( 'qty-inc' ).click(); }
-		if ( e.key === 'ArrowDown' ) { e.preventDefault(); el( 'qty-dec' ).click(); }
 	} );
 
 	FIELDS.forEach( function ( n ) {
@@ -848,7 +902,14 @@
 	if ( nodes.addBtn ) { nodes.addBtn.addEventListener( 'click', addToCart ); }
 
 	// The hint under the inactive button opens the details step at the first missing field.
+	function focusProducts() {
+		var first = nodes.products.querySelector( '[data-step="1"]:not(:disabled)' );
+		nodes.products.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		if ( first ) { first.focus( { preventScroll: true } ); }
+	}
+
 	nodes.fillHint.addEventListener( 'click', function () {
+		if ( ! picks().length ) { focusProducts(); return; }
 		openDetails( false );
 		var c = customer();
 		var target = ! PHONE.test( c.phone ) ? form.elements.phone : form.elements.details;
@@ -862,7 +923,10 @@
 		form.elements.details.value = '';
 		form.elements.suggestions.value = '';
 		setFeedback( '' );
+		state.qty = {};
+		state.addons = {};
 		selectCategory( state.cat );
+		update();
 	} );
 
 	// Mobile sticky total bar: visible while the confirm button is off-screen.
@@ -880,6 +944,7 @@
 		} ).observe( actions );
 		nodes.mbar.querySelector( 'a' ).addEventListener( 'click', function ( e ) {
 			e.preventDefault();
+			if ( ! picks().length ) { focusProducts(); return; }
 			openDetails( false );
 			var target = formReady() ? nodes.bookBtn : ( PHONE.test( customer().phone ) ? form.elements.details : form.elements.phone );
 			target.scrollIntoView( { behavior: 'smooth', block: 'center' } );
@@ -889,4 +954,5 @@
 
 	root.classList.add( 'is-ready' );
 	selectCategory( 0 );
+	update();
 } )();

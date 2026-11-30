@@ -1,11 +1,11 @@
 <?php
 /**
- * Ordering panel (accordion flow).
+ * Ordering panel.
  *
- *   Category  →  1. Product (collapsible)  →  2. Size & quantity (always open)
- *             →  3. Your details (collapsible)  →  Summary  →  Book order
+ *   Category tabs  →  1. Choose products (a kg stepper on every product, any mix)
+ *                  →  2. Your details (collapsible)  →  Summary  →  Book order
  *
- * Static structure is rendered here; products, sizes and the summary are rendered
+ * Static structure is rendered here; product rows and the summary are rendered
  * by assets/js/order-panel.js from the catalog built in inc/catalog.php.
  *
  * @package EcoHaat
@@ -30,15 +30,14 @@ $ecohaat_first_zone = $ecohaat_zones ? reset( $ecohaat_zones ) : null;
 <section id="order" class="eh-panel" aria-labelledby="eh-panel-title">
 	<header class="eh-panel__head">
 		<div class="eh-panel__heading">
-			<?php if ( 1 === count( $ecohaat_catalog ) ) : ?>
-				<p class="eh-panel__cat"><?php echo esc_html( $ecohaat_catalog[0]['name'] ); ?></p>
-			<?php endif; ?>
 			<h2 id="eh-panel-title" class="eh-panel__title"><?php echo esc_html( ecohaat_text( 'panel_title' ) ); ?></h2>
 			<p class="eh-panel__note"><?php ecohaat_the_icon( 'shield' ); ?><?php echo esc_html( ecohaat_text( 'panel_note' ) ); ?></p>
 		</div>
-		<?php if ( $ecohaat_free_from ) : ?>
-			<span class="eh-panel__offer"><?php ecohaat_the_icon( 'truck' ); ?><?php echo esc_html( sprintf( /* translators: %s: weight. */ __( 'Free delivery from %s', 'ecohaat' ), ecohaat_weight_label( $ecohaat_free_from ) ) ); ?></span>
-		<?php endif; ?>
+		<div class="eh-panel__offers">
+			<?php if ( $ecohaat_free_from ) : ?>
+				<span class="eh-panel__offer"><?php ecohaat_the_icon( 'truck' ); ?><?php echo esc_html( sprintf( /* translators: %s: weight. */ __( 'Free delivery from %s', 'ecohaat' ), ecohaat_weight_label( $ecohaat_free_from ) ) ); ?></span>
+			<?php endif; ?>
+		</div>
 	</header>
 
 	<?php if ( ! $ecohaat_catalog ) : ?>
@@ -65,29 +64,15 @@ $ecohaat_first_zone = $ecohaat_zones ? reset( $ecohaat_zones ) : null;
 
 		<form class="eh-panel__body" data-eh="form" novalidate>
 
-			<section class="eh-acc is-open" data-eh="acc-product" id="eh-step-product">
-				<button type="button" class="eh-acc__head" aria-expanded="true" aria-controls="eh-acc-product-body">
+			<section class="eh-block" aria-labelledby="eh-products-title">
+				<p class="eh-block__head" id="eh-products-title">
 					<span class="eh-label__num">1</span>
-					<span class="eh-acc__title"><?php esc_html_e( 'Choose product', 'ecohaat' ); ?></span>
-					<span class="eh-acc__value" data-eh="product-value"></span>
-					<span class="eh-acc__chev" aria-hidden="true"></span>
-				</button>
-				<div class="eh-acc__body" id="eh-acc-product-body">
-					<div class="eh-products" data-eh="products" role="radiogroup" aria-label="<?php esc_attr_e( 'Choose product', 'ecohaat' ); ?>"></div>
-				</div>
-			</section>
+					<span class="eh-block__title"><?php esc_html_e( 'Choose products', 'ecohaat' ); ?></span>
+				</p>
+				<div class="eh-products" data-eh="products" role="list" aria-labelledby="eh-products-title"></div>
 
-			<section class="eh-block" aria-labelledby="eh-size-title">
-				<p class="eh-block__head" id="eh-size-title"><span class="eh-label__num">2</span><?php esc_html_e( 'Size & quantity', 'ecohaat' ); ?></p>
-				<div class="eh-chips" data-eh="options" role="radiogroup" aria-labelledby="eh-size-title"></div>
 				<div class="eh-qtyrow">
-					<label class="eh-qtyrow__label" for="eh-qty"><?php esc_html_e( 'Quantity', 'ecohaat' ); ?></label>
-					<div class="eh-stepper">
-						<button type="button" class="eh-stepper__btn" data-eh="qty-dec" aria-label="<?php esc_attr_e( 'Decrease quantity', 'ecohaat' ); ?>"><?php ecohaat_the_icon( 'minus' ); ?></button>
-						<input id="eh-qty" class="eh-stepper__input" data-eh="qty" type="text" inputmode="numeric" value="1" aria-describedby="eh-qty-hint" autocomplete="off">
-						<button type="button" class="eh-stepper__btn" data-eh="qty-inc" aria-label="<?php esc_attr_e( 'Increase quantity', 'ecohaat' ); ?>"><?php ecohaat_the_icon( 'plus' ); ?></button>
-					</div>
-					<span id="eh-qty-hint" class="eh-qtyrow__weight" data-eh="weight"></span>
+					<span class="eh-picked" data-eh="weight" aria-live="polite" hidden></span>
 					<?php if ( 1 === count( $ecohaat_zones ) ) : ?>
 						<span class="eh-delivery" data-eh="delivery">
 							<?php ecohaat_the_icon( 'truck' ); ?>
@@ -118,20 +103,30 @@ $ecohaat_first_zone = $ecohaat_zones ? reset( $ecohaat_zones ) : null;
 					<input type="hidden" name="zone" value="<?php echo esc_attr( (string) array_key_first( $ecohaat_zones ) ); ?>">
 				<?php endif; ?>
 
-				<fieldset class="eh-group" data-eh="addons-group" hidden>
-					<legend class="eh-qtyrow__label"><?php esc_html_e( 'Add-ons', 'ecohaat' ); ?> <span class="eh-optional"><?php esc_html_e( 'optional', 'ecohaat' ); ?></span></legend>
-					<div class="eh-addons" data-eh="addons"></div>
-				</fieldset>
-
-				<div class="eh-bulk-alert" data-eh="bulk-alert" role="status" hidden>
-					<?php ecohaat_the_icon( 'info' ); ?>
-					<p><span data-eh="bulk-text"></span> <a data-eh="bulk-link" href="#" target="_blank" rel="noopener"><?php esc_html_e( 'Request a quotation', 'ecohaat' ); ?> →</a></p>
-				</div>
+				<?php
+				$ecohaat_bulk_kg = ecohaat_bulk_threshold();
+				if ( $ecohaat_bulk_kg > 0 ) :
+					$ecohaat_bulk_num  = ecohaat_digits( $ecohaat_bulk_kg );
+					/* translators: %s: bulk threshold in kg. */
+					$ecohaat_bulk_near = sprintf( __( 'Ordering more than %s kg? Get a quotation.', 'ecohaat' ), $ecohaat_bulk_num );
+					/* translators: %s: bulk threshold in kg. */
+					$ecohaat_bulk_over = sprintf( __( 'Nothing is wrong — orders over %s kg are confirmed by phone. Call us for a quotation.', 'ecohaat' ), $ecohaat_bulk_num );
+					$ecohaat_bulk_tel  = ecohaat_contact()['phone_href'];
+					$ecohaat_bulk_url  = $ecohaat_bulk_tel ? $ecohaat_bulk_tel : ecohaat_whatsapp_link( $ecohaat_bulk_near );
+					?>
+					<p class="eh-bulk-note" data-eh="bulk-note" data-near="<?php echo esc_attr( $ecohaat_bulk_near ); ?>" data-over="<?php echo esc_attr( $ecohaat_bulk_over ); ?>" role="status" hidden>
+						<?php ecohaat_the_icon( 'boxes' ); ?>
+						<span data-eh="bulk-text"><?php echo esc_html( $ecohaat_bulk_near ); ?></span>
+						<?php if ( $ecohaat_bulk_url ) : ?>
+							<a data-eh="bulk-link" href="<?php echo esc_url( $ecohaat_bulk_url ); ?>"<?php echo $ecohaat_bulk_tel ? '' : ' target="_blank" rel="noopener"'; ?>><?php ecohaat_the_icon( $ecohaat_bulk_tel ? 'phone' : 'whatsapp' ); ?><?php esc_html_e( 'Call us', 'ecohaat' ); ?></a>
+						<?php endif; ?>
+					</p>
+				<?php endif; ?>
 			</section>
 
 			<section class="eh-acc" data-eh="acc-details">
 				<button type="button" class="eh-acc__head" aria-expanded="false" aria-controls="eh-acc-details-body">
-					<span class="eh-label__num">3</span>
+					<span class="eh-label__num">2</span>
 					<span class="eh-acc__title"><?php esc_html_e( 'Your details', 'ecohaat' ); ?></span>
 					<span class="eh-acc__value" data-eh="details-value"></span>
 					<span class="eh-acc__chev" aria-hidden="true"></span>
@@ -187,7 +182,7 @@ $ecohaat_first_zone = $ecohaat_zones ? reset( $ecohaat_zones ) : null;
 					</button>
 				</div>
 			</div>
-			<button type="button" class="eh-fillhint" id="eh-fill-hint" data-eh="fill-hint"><?php ecohaat_the_icon( 'info' ); ?><span><?php esc_html_e( 'Add your mobile number and address to confirm the order', 'ecohaat' ); ?></span></button>
+			<button type="button" class="eh-fillhint" id="eh-fill-hint" data-eh="fill-hint"><?php ecohaat_the_icon( 'info' ); ?><span data-eh="fill-hint-text"><?php esc_html_e( 'Add your mobile number and address to confirm the order', 'ecohaat' ); ?></span></button>
 			<p class="eh-feedback" data-eh="feedback" role="status" aria-live="polite"></p>
 		</form>
 

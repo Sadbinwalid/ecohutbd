@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ECOHAAT_VERSION', '1.1.0' );
+define( 'ECOHAAT_VERSION', '1.3.0' );
 define( 'ECOHAAT_DIR', get_template_directory() );
 define( 'ECOHAAT_URI', get_template_directory_uri() );
 
@@ -18,6 +18,7 @@ $ecohaat_modules = array(
 	'i18n',          // Language detection, EN/BN switching, digit + string helpers.
 	'icons',         // Inline SVG icon set.
 	'settings',      // Customizer: hero copy, trust strip, contact, ordering rules.
+	'facebook',      // Facebook Page rating + reviews (Graph API, cached) with manual fallback.
 	'setup',         // Theme supports, assets, body classes.
 	'term-meta',     // Category tab settings + Bangla names for terms.
 	'product-meta',  // Add-ons repeater + Bangla product fields.

@@ -11,6 +11,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+const ECOHAAT_FACEBOOK_URL = 'https://www.facebook.com/ecohaatbd51';
+
 /**
  * Default (translatable) copy. Keys map to theme mods `ecohaat_{key}` and `ecohaat_{key}_bn`.
  *
@@ -20,6 +22,7 @@ function ecohaat_text_fields() {
 	return apply_filters(
 		'ecohaat_text_fields',
 		array(
+			'tagline'        => array( 'section' => 'utility', 'label' => __( 'Tagline', 'ecohaat' ), 'default' => __( 'Freshness you can trust, Quality you\'ll love.', 'ecohaat' ) ),
 			'header_cta'     => array( 'section' => 'hero', 'label' => __( 'Header button label', 'ecohaat' ), 'default' => __( 'Order now', 'ecohaat' ) ),
 			'eyebrow'        => array( 'section' => 'hero', 'label' => __( 'Eyebrow', 'ecohaat' ), 'default' => __( 'New season · Limited stock', 'ecohaat' ) ),
 			'headline'       => array( 'section' => 'hero', 'label' => __( 'Headline (3–4 words)', 'ecohaat' ), 'default' => __( 'Pure Date Palm Jaggery', 'ecohaat' ) ),
@@ -43,8 +46,7 @@ function ecohaat_text_fields() {
 			'trust_4_text'   => array( 'section' => 'trust', 'label' => __( 'Point 4 text', 'ecohaat' ), 'default' => __( 'Tailored quotes for shops & offices', 'ecohaat' ) ),
 			'location'       => array( 'section' => 'contact', 'label' => __( 'Business location', 'ecohaat' ), 'default' => __( 'Jhenaidah, Bangladesh', 'ecohaat' ) ),
 			'story_caption'  => array( 'section' => 'hero', 'label' => __( 'Image card caption', 'ecohaat' ), 'default' => __( 'Made fresh every morning in Jhenaidah', 'ecohaat' ) ),
-			'story_link'     => array( 'section' => 'hero', 'label' => __( 'Image card link text', 'ecohaat' ), 'default' => __( 'See how we make it', 'ecohaat' ) ),
-			'rating_label'   => array( 'section' => 'hero', 'label' => __( 'Rating label', 'ecohaat' ), 'default' => __( 'customer rating', 'ecohaat' ) ),
+			'rating_label'   => array( 'section' => 'reviews', 'label' => __( 'Rating label', 'ecohaat' ), 'default' => __( 'customer rating', 'ecohaat' ) ),
 			'success_text'   => array( 'section' => 'ordering', 'label' => __( 'Booking success message', 'ecohaat' ), 'multiline' => true, 'default' => __( 'Our team will call you within 24 hours to confirm the order and delivery time.', 'ecohaat' ) ),
 		)
 	);
@@ -162,7 +164,7 @@ function ecohaat_contact() {
 		'whatsapp_url' => $whatsapp ? 'https://wa.me/' . $whatsapp : '',
 		'email'        => sanitize_email( (string) ecohaat_opt( 'email', 'hello@ecohaatbd.com' ) ),
 		'location'     => ecohaat_text( 'location' ),
-		'facebook'     => esc_url_raw( (string) ecohaat_opt( 'facebook_url', 'https://www.facebook.com/' ) ),
+		'facebook'     => esc_url_raw( (string) ecohaat_opt( 'facebook_url', ECOHAAT_FACEBOOK_URL ) ),
 	);
 }
 
@@ -173,7 +175,7 @@ function ecohaat_contact() {
  */
 function ecohaat_social_links() {
 	$links = array(
-		'facebook'  => array( 'url' => (string) ecohaat_opt( 'facebook_url', 'https://www.facebook.com/' ), 'label' => 'Facebook' ),
+		'facebook'  => array( 'url' => (string) ecohaat_opt( 'facebook_url', ECOHAAT_FACEBOOK_URL ), 'label' => 'Facebook' ),
 		'youtube'   => array( 'url' => (string) ecohaat_opt( 'youtube_url', 'https://www.youtube.com/' ), 'label' => 'YouTube' ),
 		'instagram' => array( 'url' => (string) ecohaat_opt( 'instagram_url', 'https://www.instagram.com/' ), 'label' => 'Instagram' ),
 		'x'         => array( 'url' => (string) ecohaat_opt( 'x_url', '' ), 'label' => 'X' ),
@@ -236,6 +238,7 @@ function ecohaat_customize_register( $wp_customize ) {
 	);
 
 	$sections = array(
+		'utility'  => __( 'Utility bar', 'ecohaat' ),
 		'hero'     => __( 'Hero content', 'ecohaat' ),
 		'trust'    => __( 'Trust strip', 'ecohaat' ),
 		'contact'  => __( 'Business contact', 'ecohaat' ),
@@ -276,11 +279,12 @@ function ecohaat_customize_register( $wp_customize ) {
 	}
 
 	$plain = array(
-		'facebook_url'    => array( 'contact', __( 'Facebook page URL', 'ecohaat' ), 'url', 'https://www.facebook.com/', 'esc_url_raw' ),
+		'show_utility'    => array( 'utility', __( 'Show the utility bar above the header', 'ecohaat' ), 'checkbox', true, 'ecohaat_sanitize_bool' ),
+		'facebook_url'    => array( 'contact', __( 'Facebook page URL', 'ecohaat' ), 'url', ECOHAAT_FACEBOOK_URL, 'esc_url_raw' ),
 		'youtube_url'     => array( 'contact', __( 'YouTube channel URL', 'ecohaat' ), 'url', 'https://www.youtube.com/', 'esc_url_raw' ),
 		'instagram_url'   => array( 'contact', __( 'Instagram profile URL', 'ecohaat' ), 'url', 'https://www.instagram.com/', 'esc_url_raw' ),
 		'x_url'           => array( 'contact', __( 'X (Twitter) profile URL (optional)', 'ecohaat' ), 'url', '', 'esc_url_raw' ),
-		'rating'          => array( 'hero', __( 'Rating shown in the hero (e.g. 4.9, blank hides it)', 'ecohaat' ), 'text', '4.9', 'sanitize_text_field' ),
+		'rating'          => array( 'reviews', __( 'Rating shown when Facebook is not connected (e.g. 4.9, blank hides it)', 'ecohaat' ), 'text', '4.9', 'sanitize_text_field' ),
 		'phone'           => array( 'contact', __( 'Phone number', 'ecohaat' ), 'text', '+880 1700-000000', 'sanitize_text_field' ),
 		'whatsapp'        => array( 'contact', __( 'WhatsApp number (international format, digits only)', 'ecohaat' ), 'text', '8801700000000', 'ecohaat_sanitize_digits' ),
 		'email'           => array( 'contact', __( 'Email address', 'ecohaat' ), 'email', 'hello@ecohaatbd.com', 'sanitize_email' ),
@@ -339,7 +343,7 @@ function ecohaat_customize_register( $wp_customize ) {
 				'label'       => __( 'Hero image (making process, natural light works best)', 'ecohaat' ),
 				'section'     => 'ecohaat_hero',
 				'mime_type'   => 'image',
-				'description' => __( 'Shown as a small card in the left column, linked to your Facebook page.', 'ecohaat' ),
+				'description' => __( 'Shown as a card in the left column, with the caption, rating, reviews and social links on top of it.', 'ecohaat' ),
 			)
 		)
 	);

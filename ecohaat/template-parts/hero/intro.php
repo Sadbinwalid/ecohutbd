@@ -1,7 +1,7 @@
 <?php
 /**
  * Hero intro column: headline, description, starting price, key points,
- * image card (linked to Facebook) and the bulk-order call box.
+ * image card (caption, Facebook rating + reviews, social links) and the bulk-order call box.
  *
  * @package EcoHaat
  */
@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 $ecohaat_from    = function_exists( 'WC' ) ? ecohaat_catalog_from_price() : null;
 $ecohaat_contact = ecohaat_contact();
 $ecohaat_usps    = array_filter( array( ecohaat_text( 'usp_1' ), ecohaat_text( 'usp_2' ), ecohaat_text( 'usp_3' ) ) );
-$ecohaat_rating  = trim( (string) ecohaat_opt( 'rating', '4.9' ) );
+$ecohaat_reviews = ecohaat_reviews();
+$ecohaat_rating  = $ecohaat_reviews['rating'];
 $ecohaat_socials = ecohaat_social_links();
 $ecohaat_img_id  = absint( ecohaat_opt( 'story_image', 0 ) );
 ?>
@@ -51,34 +52,54 @@ $ecohaat_img_id  = absint( ecohaat_opt( 'story_image', 0 ) );
 				printf( '<img class="eh-story__img" src="%s" width="640" height="400" alt="" loading="lazy">', esc_url( ECOHAAT_URI . '/assets/img/story-placeholder.svg' ) );
 			}
 			?>
+			<?php if ( $ecohaat_rating ) : ?>
+				<a class="eh-rating" href="<?php echo esc_url( $ecohaat_reviews['url'] ? $ecohaat_reviews['url'] : '#' ); ?>" target="_blank" rel="noopener">
+					<span class="eh-rating__stars" aria-hidden="true"><?php for ( $ecohaat_s = 0; $ecohaat_s < 5; $ecohaat_s++ ) { ecohaat_the_icon( 'star' ); } ?></span>
+					<strong><?php echo esc_html( ecohaat_digits( $ecohaat_rating ) ); ?></strong>
+					<span>
+						<?php
+						if ( $ecohaat_reviews['count'] > 0 ) {
+							echo esc_html(
+								1 === $ecohaat_reviews['count']
+									? __( '1 review on Facebook', 'ecohaat' )
+									/* translators: %s: number of reviews. */
+									: sprintf( __( '%s reviews on Facebook', 'ecohaat' ), ecohaat_digits( $ecohaat_reviews['count'] ) )
+							);
+						} else {
+							echo esc_html( ecohaat_text( 'rating_label' ) );
+						}
+						?>
+					</span>
+					<?php if ( 'facebook' === $ecohaat_reviews['source'] ) : ?>
+						<span class="eh-rating__fb"><?php ecohaat_the_icon( 'facebook' ); ?></span>
+					<?php endif; ?>
+				</a>
+			<?php endif; ?>
 			<figcaption class="eh-story__cap">
-				<span><?php echo esc_html( ecohaat_text( 'story_caption' ) ); ?></span>
-				<?php if ( $ecohaat_contact['facebook'] ) : ?>
-					<a class="eh-story__link" href="<?php echo esc_url( $ecohaat_contact['facebook'] ); ?>" target="_blank" rel="noopener">
-						<?php ecohaat_the_icon( 'facebook' ); ?><?php echo esc_html( ecohaat_text( 'story_link' ) ); ?> <span aria-hidden="true">→</span>
-					</a>
+				<?php if ( $ecohaat_reviews['reviews'] ) : ?>
+					<div class="eh-reviews" data-eh="reviews">
+						<?php foreach ( $ecohaat_reviews['reviews'] as $ecohaat_i => $ecohaat_review ) : ?>
+							<blockquote class="eh-review" <?php echo $ecohaat_i ? 'hidden' : ''; ?>>
+								<p>“<?php echo esc_html( $ecohaat_review['text'] ); ?>”</p>
+								<?php if ( $ecohaat_review['name'] ) : ?>
+									<cite>— <?php echo esc_html( $ecohaat_review['name'] ); ?></cite>
+								<?php endif; ?>
+							</blockquote>
+						<?php endforeach; ?>
+					</div>
 				<?php endif; ?>
+				<div class="eh-story__bar">
+					<strong class="eh-story__title"><?php echo esc_html( ecohaat_text( 'story_caption' ) ); ?></strong>
+					<?php if ( $ecohaat_socials ) : ?>
+						<ul class="eh-social__list" aria-label="<?php esc_attr_e( 'Follow us', 'ecohaat' ); ?>">
+							<?php foreach ( $ecohaat_socials as $ecohaat_icon => $ecohaat_link ) : ?>
+								<li><a class="eh-social__link eh-social__link--<?php echo esc_attr( $ecohaat_icon ); ?>" href="<?php echo esc_url( $ecohaat_link['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $ecohaat_link['label'] ); ?>"><?php ecohaat_the_icon( $ecohaat_icon ); ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
 			</figcaption>
 		</figure>
-
-		<?php if ( $ecohaat_socials || $ecohaat_rating ) : ?>
-			<div class="eh-social">
-				<?php if ( $ecohaat_rating ) : ?>
-					<p class="eh-rating">
-						<span class="eh-rating__stars" aria-hidden="true"><?php for ( $ecohaat_s = 0; $ecohaat_s < 5; $ecohaat_s++ ) { ecohaat_the_icon( 'star' ); } ?></span>
-						<strong><?php echo esc_html( ecohaat_digits( $ecohaat_rating ) ); ?></strong>
-						<span><?php echo esc_html( ecohaat_text( 'rating_label' ) ); ?></span>
-					</p>
-				<?php endif; ?>
-				<?php if ( $ecohaat_socials ) : ?>
-					<ul class="eh-social__list" aria-label="<?php esc_attr_e( 'Follow us', 'ecohaat' ); ?>">
-						<?php foreach ( $ecohaat_socials as $ecohaat_icon => $ecohaat_link ) : ?>
-							<li><a class="eh-social__link eh-social__link--<?php echo esc_attr( $ecohaat_icon ); ?>" href="<?php echo esc_url( $ecohaat_link['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $ecohaat_link['label'] ); ?>"><?php ecohaat_the_icon( $ecohaat_icon ); ?></a></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
 
 		<aside class="eh-bulk" aria-label="<?php esc_attr_e( 'Bulk orders', 'ecohaat' ); ?>">
 			<span class="eh-bulk__icon"><?php ecohaat_the_icon( 'boxes' ); ?></span>

@@ -49,56 +49,91 @@ function ecohaat_resolve_item( $product_id, $variation_id ) {
 /**
  * Read and normalise quote arguments from a request array.
  *
+ * Accepts several lines as items[n][product_id|variation_id|quantity|addons][].
+ * The older single-item fields (product_id, variation_id, quantity, addons[])
+ * are still read when no items are sent. Lines for the same product + size are
+ * merged and lines with a zero quantity are dropped.
+ *
  * @param array $source Usually $_POST (unslashed).
+ * @return array{items:array<int,array{product_id:int,variation_id:int,quantity:int,addons:string[]}>,zone:string}
  */
 function ecohaat_quote_args( $source ) {
-	$addons = isset( $source['addons'] ) ? (array) $source['addons'] : array();
+	$raw = isset( $source['items'] ) && is_array( $source['items'] ) ? $source['items'] : array();
+	if ( ! $raw && isset( $source['product_id'] ) ) {
+		$raw = array( $source );
+	}
+
+	$items = array();
+	foreach ( array_slice( array_values( $raw ), 0, (int) apply_filters( 'ecohaat_max_order_lines', 30 ) ) as $line ) {
+		if ( ! is_array( $line ) ) {
+			continue;
+		}
+		$product_id   = isset( $line['product_id'] ) ? absint( $line['product_id'] ) : 0;
+		$variation_id = isset( $line['variation_id'] ) ? absint( $line['variation_id'] ) : 0;
+		$quantity     = isset( $line['quantity'] ) ? absint( ecohaat_ascii_digits( $line['quantity'] ) ) : 1;
+		$addons       = isset( $line['addons'] ) ? (array) $line['addons'] : array();
+		$addons       = array_values( array_unique( array_filter( array_map( 'sanitize_key', $addons ) ) ) );
+		if ( ! $product_id || $quantity < 1 ) {
+			continue;
+		}
+		$key = $product_id . ':' . $variation_id;
+		if ( isset( $items[ $key ] ) ) {
+			$items[ $key ]['quantity'] += $quantity;
+			$items[ $key ]['addons']    = array_values( array_unique( array_merge( $items[ $key ]['addons'], $addons ) ) );
+		} else {
+			$items[ $key ] = array(
+				'product_id'   => $product_id,
+				'variation_id' => $variation_id,
+				'quantity'     => $quantity,
+				'addons'       => $addons,
+			);
+		}
+	}
+
 	return array(
-		'product_id'   => isset( $source['product_id'] ) ? absint( $source['product_id'] ) : 0,
-		'variation_id' => isset( $source['variation_id'] ) ? absint( $source['variation_id'] ) : 0,
-		'quantity'     => isset( $source['quantity'] ) ? absint( ecohaat_ascii_digits( $source['quantity'] ) ) : 1,
-		'addons'       => array_values( array_unique( array_filter( array_map( 'sanitize_key', $addons ) ) ) ),
-		'zone'         => isset( $source['zone'] ) ? sanitize_title( $source['zone'] ) : '',
+		'items' => array_values( $items ),
+		'zone'  => isset( $source['zone'] ) ? sanitize_title( $source['zone'] ) : '',
 	);
 }
 
 /**
- * Build a quote.
+ * Price one order line (product + size + quantity + add-ons).
  *
- * @param array $args product_id, variation_id, quantity, addons[], zone.
- * @return array|WP_Error
+ * @param array $line One entry of ecohaat_quote_args()['items'].
+ * @return array|WP_Error Line data, with the WC_Product under '_item'.
  */
-function ecohaat_build_quote( $args ) {
-	$resolved = ecohaat_resolve_item( (int) $args['product_id'], (int) $args['variation_id'] );
+function ecohaat_quote_line( $line ) {
+	$resolved = ecohaat_resolve_item( (int) $line['product_id'], (int) $line['variation_id'] );
 	if ( is_wp_error( $resolved ) ) {
 		return $resolved;
 	}
 	$parent = $resolved['parent'];
 	$item   = $resolved['item'];
+	$name   = ecohaat_product_name( $parent );
 
-	$qty = max( 1, (int) $args['quantity'] );
+	$qty = max( 1, (int) $line['quantity'] );
 	$max = $item->get_max_purchase_quantity();
 	if ( $max > 0 && $qty > $max ) {
-		/* translators: %s: maximum quantity. */
-		return new WP_Error( 'ecohaat_qty', sprintf( __( 'Only %s available in stock.', 'ecohaat' ), ecohaat_digits( $max ) ) );
+		/* translators: 1: product name, 2: maximum quantity. */
+		return new WP_Error( 'ecohaat_qty', sprintf( __( '%1$s: only %2$s available in stock.', 'ecohaat' ), $name, ecohaat_digits( $max ) ) );
 	}
 
-	$unit    = (float) wc_get_price_to_display( $item );
-	$regular = '' !== $item->get_regular_price() ? (float) wc_get_price_to_display( $item, array( 'price' => $item->get_regular_price() ) ) : $unit;
+	$decimals = wc_get_price_decimals();
+	$unit     = (float) wc_get_price_to_display( $item );
+	$regular  = '' !== $item->get_regular_price() ? (float) wc_get_price_to_display( $item, array( 'price' => $item->get_regular_price() ) ) : $unit;
 
-	$available    = array();
+	$available = array();
 	foreach ( ecohaat_get_addons( $parent ) as $addon ) {
 		$available[ $addon['id'] ] = $addon;
 	}
 	$addon_lines  = array();
 	$per_item_sum = 0.0;
 	$per_order    = 0.0;
-	foreach ( $args['addons'] as $addon_id ) {
+	foreach ( $line['addons'] as $addon_id ) {
 		if ( ! isset( $available[ $addon_id ] ) ) {
 			continue;
 		}
-		$addon  = $available[ $addon_id ];
-		$amount = 'item' === $addon['mode'] ? $addon['price'] * $qty : $addon['price'];
+		$addon = $available[ $addon_id ];
 		if ( 'item' === $addon['mode'] ) {
 			$per_item_sum += $addon['price'];
 		} else {
@@ -109,23 +144,76 @@ function ecohaat_build_quote( $args ) {
 			'label'  => $addon['label'],
 			'price'  => $addon['price'],
 			'mode'   => $addon['mode'],
-			'amount' => $amount,
+			'amount' => 'item' === $addon['mode'] ? $addon['price'] * $qty : $addon['price'],
 		);
 	}
+
+	return array(
+		'productId'     => $parent->get_id(),
+		'variationId'   => $item->is_type( 'variation' ) ? $item->get_id() : 0,
+		'product'       => $name,
+		'option'        => ecohaat_option_label( $item ),
+		'quantity'      => $qty,
+		'unitPrice'     => $unit,
+		'regularPrice'  => max( $unit, $regular ),
+		'subtotal'      => round( $unit * $qty, $decimals ),
+		'addons'        => $addon_lines,
+		'addonsTotal'   => round( $per_item_sum * $qty + $per_order, $decimals ),
+		'perItemAddon'  => $per_item_sum,
+		'perOrderAddon' => $per_order,
+		'weightKg'      => round( ecohaat_weight_kg( $item ) * $qty, 3 ),
+		'_item'         => $item,
+	);
+}
+
+/**
+ * Build a quote for one or more order lines.
+ *
+ * Quantity offers, free delivery and the bulk limit all use the total weight
+ * of every line together; the discount applies to the whole goods subtotal and
+ * delivery is charged once per order.
+ *
+ * @param array $args From ecohaat_quote_args(): items[], zone.
+ * @return array|WP_Error
+ */
+function ecohaat_build_quote( $args ) {
+	if ( empty( $args['items'] ) ) {
+		return new WP_Error( 'ecohaat_empty', __( 'Please add at least one product.', 'ecohaat' ) );
+	}
+
+	$decimals     = wc_get_price_decimals();
+	$lines        = array();
+	$products     = array();
+	$subtotal     = 0.0;
+	$addons_total = 0.0;
+	$weight       = 0.0;
+	$units        = 0;
+	$regular_gap  = 0.0;
+	foreach ( $args['items'] as $raw ) {
+		$line = ecohaat_quote_line( $raw );
+		if ( is_wp_error( $line ) ) {
+			return $line;
+		}
+		$products[]    = $line['_item'];
+		unset( $line['_item'] );
+		$lines[]       = $line;
+		$subtotal     += $line['subtotal'];
+		$addons_total += $line['addonsTotal'];
+		$weight       += $line['weightKg'];
+		$units        += $line['quantity'];
+		$regular_gap  += max( 0, ( $line['regularPrice'] - $line['unitPrice'] ) * $line['quantity'] );
+	}
+	$subtotal     = round( $subtotal, $decimals );
+	$addons_total = round( $addons_total, $decimals );
 
 	$zones    = ecohaat_delivery_zones();
 	$zone_key = $args['zone'];
 	if ( $zones && ! isset( $zones[ $zone_key ] ) ) {
 		$zone_key = (string) array_key_first( $zones );
 	}
+	$threshold = ecohaat_bulk_threshold();
 
-	$decimals     = wc_get_price_decimals();
-	$subtotal     = round( $unit * $qty, $decimals );
-	$addons_total = round( $per_item_sum * $qty + $per_order, $decimals );
-	$weight       = ecohaat_weight_kg( $item ) * $qty;
-	$threshold    = ecohaat_bulk_threshold();
-
-	// Quantity offer by total weight: % off the product subtotal and/or free delivery.
+	// Quantity offer by total weight: % off the goods subtotal and/or free delivery.
 	$tier     = ecohaat_tier_for_weight( $weight );
 	$discount = $tier ? round( $subtotal * $tier['percent'] / 100, $decimals ) : 0.0;
 	$free     = $tier && $tier['free'];
@@ -147,18 +235,10 @@ function ecohaat_build_quote( $args ) {
 	}
 
 	$quote = array(
-		'productId'       => $parent->get_id(),
-		'variationId'     => $item->is_type( 'variation' ) ? $item->get_id() : 0,
-		'product'         => ecohaat_product_name( $parent ),
-		'option'          => ecohaat_option_label( $item ),
-		'quantity'        => $qty,
-		'unitPrice'       => $unit,
-		'regularPrice'    => max( $unit, $regular ),
+		'lines'           => $lines,
+		'quantity'        => $units,
 		'subtotal'        => $subtotal,
-		'addons'          => $addon_lines,
 		'addonsTotal'     => $addons_total,
-		'perItemAddon'    => $per_item_sum,
-		'perOrderAddon'   => $per_order,
 		'discount'        => $discount,
 		'discountPct'     => $tier ? $tier['percent'] : 0,
 		'freeDelivery'    => $free,
@@ -169,10 +249,10 @@ function ecohaat_build_quote( $args ) {
 		'delivery'        => $delivery,
 		'deliveryRegular' => $delivery_regular,
 		'deliveryNote'    => $zones ? '' : __( 'Calculated at checkout', 'ecohaat' ),
-		'savings'         => max( 0, round( ( $regular - $unit ) * $qty, $decimals ) ) + $discount + ( $free ? $delivery_regular : 0 ),
+		'savings'         => round( $regular_gap, $decimals ) + $discount + ( $free ? $delivery_regular : 0 ),
 		'weightKg'        => round( $weight, 3 ),
 		'isBulk'          => $threshold > 0 && $weight > $threshold + 1e-9,
 		'total'           => round( $subtotal + $addons_total - $discount + $delivery, $decimals ),
 	);
-	return apply_filters( 'ecohaat_quote', $quote, $args, $item );
+	return apply_filters( 'ecohaat_quote', $quote, $args, $products );
 }

@@ -3,7 +3,7 @@
  * wc-ajax endpoints for the ordering panel.
  *
  *   ?wc-ajax=ecohaat_quote        Read-only price quote.
- *   ?wc-ajax=ecohaat_add_to_cart  Adds the configured item to the WooCommerce cart.
+ *   ?wc-ajax=ecohaat_add_to_cart  Adds the chosen items to the WooCommerce cart.
  *   ?wc-ajax=ecohaat_book_order   Books the order (order request or checkout redirect).
  *
  * wc-ajax runs in the front-end context, so the WooCommerce cart, session and
@@ -113,48 +113,57 @@ function ecohaat_validate_customer( $data, $required = true ) {
 }
 
 /**
- * Add the quoted item to the WooCommerce cart.
+ * Add every quoted line to the WooCommerce cart.
+ *
+ * All lines are validated first, so a rejected line leaves the cart unchanged.
  *
  * @param array $quote Quote from ecohaat_build_quote().
- * @return string|WP_Error Cart item key.
+ * @return string[]|WP_Error Cart item keys.
  */
 function ecohaat_add_quote_to_cart( $quote ) {
 	ecohaat_ensure_cart();
-	$variation_attrs = array();
-	if ( $quote['variationId'] ) {
-		$variation       = wc_get_product( $quote['variationId'] );
-		$variation_attrs = $variation ? $variation->get_variation_attributes() : array();
+	$prepared = array();
+	foreach ( $quote['lines'] as $line ) {
+		$variation_attrs = array();
+		if ( $line['variationId'] ) {
+			$variation       = wc_get_product( $line['variationId'] );
+			$variation_attrs = $variation ? $variation->get_variation_attributes() : array();
+		}
+		$passed = apply_filters( 'woocommerce_add_to_cart_validation', true, $line['productId'], $line['quantity'], $line['variationId'], $variation_attrs );
+		if ( ! $passed ) {
+			$notices = wc_get_notices( 'error' );
+			wc_clear_notices();
+			$message = $notices ? wp_strip_all_tags( $notices[0]['notice'] ) : __( 'This item could not be added to the cart.', 'ecohaat' );
+			return new WP_Error( 'ecohaat_cart', $message );
+		}
+		$addon_data = array_map(
+			static function ( $addon ) {
+				return array( 'id' => $addon['id'] );
+			},
+			$line['addons']
+		);
+		$prepared[] = array( $line, $variation_attrs, $addon_data ? array( 'ecohaat_addons' => $addon_data ) : array() );
 	}
-	$addon_data = array_map(
-		static function ( $addon ) {
-			return array( 'id' => $addon['id'] );
-		},
-		$quote['addons']
-	);
 
-	$passed = apply_filters( 'woocommerce_add_to_cart_validation', true, $quote['productId'], $quote['quantity'], $quote['variationId'], $variation_attrs );
-	if ( ! $passed ) {
-		$notices = wc_get_notices( 'error' );
-		wc_clear_notices();
-		$message = $notices ? wp_strip_all_tags( $notices[0]['notice'] ) : __( 'This item could not be added to the cart.', 'ecohaat' );
-		return new WP_Error( 'ecohaat_cart', $message );
-	}
-
-	try {
-		$key = WC()->cart->add_to_cart( $quote['productId'], $quote['quantity'], $quote['variationId'], $variation_attrs, $addon_data ? array( 'ecohaat_addons' => $addon_data ) : array() );
-	} catch ( Exception $e ) {
-		return new WP_Error( 'ecohaat_cart', $e->getMessage() );
-	}
-	if ( ! $key ) {
-		$notices = wc_get_notices( 'error' );
-		wc_clear_notices();
-		return new WP_Error( 'ecohaat_cart', $notices ? wp_strip_all_tags( $notices[0]['notice'] ) : __( 'This item could not be added to the cart.', 'ecohaat' ) );
+	$keys = array();
+	foreach ( $prepared as list( $line, $variation_attrs, $cart_data ) ) {
+		try {
+			$key = WC()->cart->add_to_cart( $line['productId'], $line['quantity'], $line['variationId'], $variation_attrs, $cart_data );
+		} catch ( Exception $e ) {
+			return new WP_Error( 'ecohaat_cart', $e->getMessage() );
+		}
+		if ( ! $key ) {
+			$notices = wc_get_notices( 'error' );
+			wc_clear_notices();
+			return new WP_Error( 'ecohaat_cart', $notices ? wp_strip_all_tags( $notices[0]['notice'] ) : __( 'This item could not be added to the cart.', 'ecohaat' ) );
+		}
+		$keys[] = $key;
+		do_action( 'woocommerce_ajax_added_to_cart', $line['productId'] );
 	}
 	if ( WC()->session && $quote['zone'] ) {
 		WC()->session->set( 'ecohaat_zone', $quote['zone'] );
 	}
-	do_action( 'woocommerce_ajax_added_to_cart', $quote['productId'] );
-	return $key;
+	return $keys;
 }
 
 /**
@@ -290,7 +299,8 @@ function ecohaat_ajax_book_order() {
 add_action( 'wc_ajax_ecohaat_book_order', 'ecohaat_ajax_book_order' );
 
 /**
- * Create an on-hold WooCommerce order (cash on delivery) from a quote.
+ * Create an on-hold WooCommerce order (cash on delivery) from a quote,
+ * with one line item per product.
  *
  * Uses native order items, so stock, emails, reports and the admin order
  * screen all work as normal. The team confirms by phone, then moves it to
@@ -302,8 +312,7 @@ add_action( 'wc_ajax_ecohaat_book_order', 'ecohaat_ajax_book_order' );
  */
 function ecohaat_create_order_request( $quote, $customer ) {
 	try {
-		$item    = wc_get_product( $quote['variationId'] ? $quote['variationId'] : $quote['productId'] );
-		$order   = wc_create_order(
+		$order = wc_create_order(
 			array(
 				'customer_id' => get_current_user_id(),
 				'created_via' => 'ecohaat_order_panel',
@@ -313,37 +322,40 @@ function ecohaat_create_order_request( $quote, $customer ) {
 			return $order;
 		}
 
-		// Product line: base price + per-item add-ons (backend prices, ex. tax).
-		$base      = (float) $item->get_price( 'edit' );
-		$line      = ( $base + (float) $quote['perItemAddon'] ) * $quote['quantity'];
-		$item_id   = $order->add_product(
-			$item,
-			$quote['quantity'],
-			array(
-				'subtotal' => $line,
-				'total'    => $line,
-			)
-		);
-		$line_item = $order->get_item( $item_id );
-		if ( $line_item && $quote['addons'] ) {
-			$labels = array();
-			foreach ( $quote['addons'] as $addon ) {
-				$labels[] = $addon['label'];
+		foreach ( $quote['lines'] as $line ) {
+			$item = wc_get_product( $line['variationId'] ? $line['variationId'] : $line['productId'] );
+			if ( ! $item ) {
+				throw new Exception( 'Missing product' );
 			}
-			$line_item->add_meta_data( __( 'Add-ons', 'ecohaat' ), implode( ', ', $labels ), true );
-			$line_item->add_meta_data( '_ecohaat_addons', $quote['addons'], true );
-			$line_item->save();
-		}
 
-		// Per-order add-ons as fees.
-		foreach ( $quote['addons'] as $addon ) {
-			if ( 'order' === $addon['mode'] && $addon['price'] > 0 ) {
-				$fee = new WC_Order_Item_Fee();
-				$fee->set_name( $addon['label'] );
-				$fee->set_amount( $addon['price'] );
-				$fee->set_total( $addon['price'] );
-				$fee->set_tax_status( 'none' );
-				$order->add_item( $fee );
+			// Product line: base price + per-item add-ons (backend prices, ex. tax).
+			$base      = (float) $item->get_price( 'edit' );
+			$total     = ( $base + (float) $line['perItemAddon'] ) * $line['quantity'];
+			$item_id   = $order->add_product(
+				$item,
+				$line['quantity'],
+				array(
+					'subtotal' => $total,
+					'total'    => $total,
+				)
+			);
+			$line_item = $order->get_item( $item_id );
+			if ( $line_item && $line['addons'] ) {
+				$line_item->add_meta_data( __( 'Add-ons', 'ecohaat' ), implode( ', ', wp_list_pluck( $line['addons'], 'label' ) ), true );
+				$line_item->add_meta_data( '_ecohaat_addons', $line['addons'], true );
+				$line_item->save();
+			}
+
+			// Per-order add-ons as fees, named after the product they belong to.
+			foreach ( $line['addons'] as $addon ) {
+				if ( 'order' === $addon['mode'] && $addon['price'] > 0 ) {
+					$fee = new WC_Order_Item_Fee();
+					$fee->set_name( count( $quote['lines'] ) > 1 ? sprintf( '%1$s (%2$s)', $addon['label'], $line['product'] ) : $addon['label'] );
+					$fee->set_amount( $addon['price'] );
+					$fee->set_total( $addon['price'] );
+					$fee->set_tax_status( 'none' );
+					$order->add_item( $fee );
+				}
 			}
 		}
 
